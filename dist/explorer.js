@@ -222,7 +222,7 @@ function exPlotPanel(series, allRows, panelId) {
     const points=ordered.map((r,j)=>{
       if(!r)return '';
       const globalIndex=allRows.indexOf(r),rate=exPct(r.present,r.n);
-      return `<circle cx="${x(years[j])}" cy="${yy(value(r))}" r="6.5" fill="${color}" stroke="white" stroke-width="2" tabindex="0" role="button" data-ex-point="${globalIndex}" aria-label="${exH(label)} ${years[j]}: ${rate}, ${r.present}/${r.n}"><title>${exH(label)} · ${years[j]} · ${rate} (${fmt(r.present)}/${fmt(r.n)})</title></circle>`;
+      return `<circle cx="${x(years[j])}" cy="${yy(value(r))}" r="6.5" fill="${color}" stroke="white" stroke-width="2" tabindex="0" role="button" data-ex-point="${globalIndex}" aria-label="${exH(label)} ${years[j]}: ${rate}, ${r.present}/${r.n}${r.n<100?' · '+tx('smallN'):''}"><title>${exH(label)} · ${years[j]} · ${rate} (${fmt(r.present)}/${fmt(r.n)})${r.n<100?' · '+exH(tx('smallN')):''}</title></circle>`;
     }).join('');
     return `<g><path d="${path.trim()}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" ${dash?`stroke-dasharray="${dash}"`:''}/>${points}</g>`;
   }).join('');
