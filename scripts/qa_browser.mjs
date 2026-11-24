@@ -80,6 +80,9 @@ assert(await evaluate('exState.metric') === 'percentage', 'Percentage view did n
 assert(await evaluate('state.data.entity_patterns.length') === 1871, 'Entity-year patterns missing');
 assert(await evaluate('document.body.innerText.includes("可分析項目")') === false, 'Unwanted analysable-items label');
 assert(await evaluate('document.querySelectorAll(".topic-row").length') >= 12, 'Too few keywords');
+await evaluate('document.querySelector(".topic-row").dispatchEvent(new FocusEvent("focusin",{bubbles:true}))');
+assert(await evaluate('!document.querySelector(".chart-tooltip").hidden && document.querySelector(".chart-tooltip").textContent.length>10')===true,'Keyboard chart tooltip missing');
+await evaluate('document.querySelector(".topic-row").blur()');
 const termRowsBefore=await evaluate('document.querySelectorAll(".topic-row").length');
 await evaluate('document.querySelector("#topic-min").value="1000"; document.querySelector("#topic-min").dispatchEvent(new Event("change",{bubbles:true}))');
 assert(await evaluate('document.querySelectorAll(".topic-row").length') < termRowsBefore, 'Term sample-size filter did not narrow results');
