@@ -16,3 +16,4 @@ Work on `codex/interactive-redesign` retains the baseline and source datasets.
 - The currently filtered institutional chart can now be exported as standalone SVG or high-resolution PNG, with title, scope, legend, axes, period and source in the exported graphic.
 - Policy-area institution lists can now be sorted by output volume, press-release rate, Facebook rate or name in both directions.
 - The Methods & Data section now credits Bess Che and Davis Ip. A formal citation and upstream dataset version remain pending owner confirmation. Mobile year selectors no longer truncate their values.
+- A read-only aggregate-data integrity check now runs in CI, checking overall, annual, mapped entity, area and term arithmetic without rewriting any source dataset.
