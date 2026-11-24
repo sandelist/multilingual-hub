@@ -18,3 +18,4 @@ Work on `codex/interactive-redesign` retains the baseline and source datasets.
 - The Methods & Data section now credits Bess Che and Davis Ip. A formal citation and upstream dataset version remain pending owner confirmation. Mobile year selectors no longer truncate their values.
 - A read-only aggregate-data integrity check now runs in CI, checking overall, annual, mapped entity, area and term arithmetic without rewriting any source dataset.
 - Rates with fewer than 100 underlying items carry a dagger and explanation; absent observations remain dashes rather than zeroes.
+- Keyboard focus is now visible on inputs, selectors, disclosures and focusable chart data; small chip-removal targets are enlarged and reduced-motion preferences are respected.
