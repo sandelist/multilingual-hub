@@ -72,6 +72,20 @@ function sumRows(rows,platform,year='all'){
   return {count,n,pct:n?count/n*100:null};
 }
 function rateLabel(v){return v.n?`${pct(v.pct)} <small>n=${fmt(v.n)}</small>`:'—';}
+function renderEntityTrend(rows){
+  const years=Array.from({length:8},(_,i)=>2018+i), left=48,right=770,top=18,bottom=240;
+  const x=year=>left+(year-2018)/7*(right-left), y=rate=>bottom-rate/100*(bottom-top);
+  const grid=[0,50,100].map(rate=>`<g><line x1="${left}" x2="${right}" y1="${y(rate)}" y2="${y(rate)}" stroke="#dce3e8"/><text x="${left-8}" y="${y(rate)+5}" text-anchor="end" class="svg-tick">${rate}%</text></g>`).join('');
+  const labels=years.map(year=>`<text x="${x(year)}" y="${bottom+27}" text-anchor="middle" class="svg-year">${year}</text>`).join('');
+  const lines=['press','facebook'].map(platform=>{
+    const values=years.map(year=>sumRows(rows,platform,year)),color=platform==='press'?'#315f83':'#d67822';
+    let path='',active=false;
+    values.forEach((v,i)=>{if(!v.n){active=false;return;}path+=`${active?' L':' M'}${x(years[i]).toFixed(1)} ${y(v.pct).toFixed(1)}`;active=true;});
+    const points=values.map((v,i)=>v.n?`<circle cx="${x(years[i])}" cy="${y(v.pct)}" r="6" fill="${color}" stroke="#fff" stroke-width="2" tabindex="0" aria-label="${escapeHtml(`${years[i]} · ${tx(platform)} · ${pct(v.pct)} · ${fmt(v.count)} / ${fmt(v.n)}`)}"><title>${escapeHtml(`${years[i]} · ${tx(platform)} · ${pct(v.pct)} · ${fmt(v.count)} / ${fmt(v.n)}`)}</title></circle>`:'').join('');
+    return `<g><path d="${path.trim()}" fill="none" stroke="${color}" stroke-width="3" ${platform==='facebook'?'stroke-dasharray="8 5"':''}/>${points}</g>`;
+  }).join('');
+  return `<svg class="entity-trend-svg" viewBox="0 0 800 290" role="img" aria-label="${escapeHtml(tx('press'))} / ${escapeHtml(tx('facebook'))}, 2018–2025">${grid}${labels}${lines}</svg>`;
+}
 function renderAreaDetail(){
   const host=$('#area-detail');
   if(!state.selectedArea){host.hidden=true;host.innerHTML='';return;}
@@ -95,7 +109,7 @@ function renderAreaDetail(){
     const item=all.find(r=>r.entity===state.selectedEntity);
     if(item){
       const rows=all.filter(r=>r.entity===state.selectedEntity);
-      trend=`<div class="entity-trend"><h4>${escapeHtml(template(tx('entityDrilldown'),{entity:item.name[state.lang]||item.name.en}))}</h4><div class="trend-header"><span></span><span>${tx('press')}</span><span>${tx('facebook')}</span></div>${Array.from({length:8},(_,i)=>2018+i).map(year=>`<div class="trend-row"><strong>${year}</strong><span>${rateLabel(sumRows(rows,'press',year))}</span><span>${rateLabel(sumRows(rows,'facebook',year))}</span></div>`).join('')}</div>`;
+      trend=`<div class="entity-trend"><h4>${escapeHtml(template(tx('entityDrilldown'),{entity:item.name[state.lang]||item.name.en}))}</h4>${renderEntityTrend(rows)}<details class="entity-trend-data"><summary>${tx('allYears')}</summary><div class="trend-header"><span></span><span>${tx('press')}</span><span>${tx('facebook')}</span></div>${Array.from({length:8},(_,i)=>2018+i).map(year=>`<div class="trend-row"><strong>${year}</strong><span>${rateLabel(sumRows(rows,'press',year))}</span><span>${rateLabel(sumRows(rows,'facebook',year))}</span></div>`).join('')}</details></div>`;
     }
   }
   host.innerHTML=`<div class="area-detail-head"><h3>${escapeHtml(template(tx('areaDrilldown'),{area:name,language:tx(lang==='pt'?'portuguese':'english')}))}</h3><button type="button" class="close-detail" id="close-area-detail">${tx('closeDetails')} ×</button></div><div class="area-key detail-key"><span><i class="key-press"></i>${tx('press')}</span><span><i class="key-facebook"></i>${tx('facebook')}</span></div><div class="area-year-strip">${yearButtons}</div><div class="entity-table-head"><span></span><span>${tx('press')}</span><span>${tx('facebook')}</span></div><div class="entity-select-list">${entityList||`<p>${tx('noObservations')}</p>`}</div>${trend}`;

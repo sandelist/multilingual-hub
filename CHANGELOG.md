@@ -1,0 +1,12 @@
+# Changelog
+
+## v1.0.0-baseline — 24 November 2026
+
+Stable 2018–2025 trilingual research website, six overview figures, aggregate downloads and entity-year explorer. Source, screenshots and restoration instructions are preserved in `docs/BASELINE.md`.
+
+## Unreleased
+
+Work on `codex/interactive-redesign` retains the baseline and source datasets.
+
+- The entity-year explorer now switches between percentages and absolute language-present counts. Count mode uses separate aligned panels for the two platforms so their different volumes do not hide one another.
+- Area-to-entity drill-down now uses a two-platform annual line chart; exact yearly percentages and denominators remain in an expandable table. Missing observations stay unplotted rather than appearing as zero.

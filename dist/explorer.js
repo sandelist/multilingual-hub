@@ -2,7 +2,7 @@
 const EX_TEXT = {
   zh: {
     title:'不同機構的語言使用如何隨年份變化？',
-    language:'語言',platform:'平台',area:'政策範疇',years:'年份',startYear:'起始年份',endYear:'結束年份',reset:'重設',
+    language:'語言',platform:'平台',metric:'顯示',percentage:'比例',count:'數量',area:'政策範疇',years:'年份',startYear:'起始年份',endYear:'結束年份',reset:'重設',
     compare:'比較機構（最多四個；不選則顯示整體或範疇趨勢）',
     allAreas:'全部範疇',both:'兩個平台',zh:'中文',pt:'葡文',en:'英文',
     trend:'{language}趨勢',scope:'{press}篇新聞稿 · {facebook}篇Facebook貼文',scopePress:'{press}篇新聞稿',scopeFacebook:'{facebook}篇Facebook貼文',
@@ -15,7 +15,7 @@ const EX_TEXT = {
   },
   en: {
     title:'How does language use vary across entities and years?',
-    language:'Language',platform:'Platform',area:'Policy area',years:'Years',startYear:'First year',endYear:'Last year',reset:'Reset',
+    language:'Language',platform:'Platform',metric:'Show',percentage:'Percentage',count:'Count',area:'Policy area',years:'Years',startYear:'First year',endYear:'Last year',reset:'Reset',
     compare:'Compare entities (up to four; leave blank for overall or area trends)',
     allAreas:'All areas',both:'Both platforms',zh:'Chinese',pt:'Portuguese',en:'English',
     trend:'{language} trend',scope:'{press} press releases · {facebook} Facebook posts',scopePress:'{press} press releases',scopeFacebook:'{facebook} Facebook posts',
@@ -28,7 +28,7 @@ const EX_TEXT = {
   },
   pt: {
     title:'Como varia o uso das línguas entre entidades e ao longo dos anos?',
-    language:'Língua',platform:'Canal',area:'Área de tutela',years:'Anos',startYear:'Ano inicial',endYear:'Ano final',reset:'Repor',
+    language:'Língua',platform:'Canal',metric:'Mostrar',percentage:'Percentagem',count:'Número',area:'Área de tutela',years:'Anos',startYear:'Ano inicial',endYear:'Ano final',reset:'Repor',
     compare:'Comparar entidades (até quatro; sem selecção, mostra a tendência global ou por área)',
     allAreas:'Todas as áreas',both:'Ambos os canais',zh:'Chinês',pt:'Português',en:'Inglês',
     trend:'Tendência: {language}',scope:'{press} comunicados · {facebook} publicações no Facebook',scopePress:'{press} comunicados',scopeFacebook:'{facebook} publicações no Facebook',
@@ -47,7 +47,7 @@ const EX_FLAGS = {
   blank:{zh:0,pt:0,en:0},
 };
 const EX_ENTITY_COLORS = ['#315f83','#ad3e54','#755aa2','#25836d'];
-const exState = {language:'pt',platform:'both',area:'all',start:2018,end:2025,entities:[],search:'',detail:null};
+const exState = {language:'pt',platform:'both',metric:'percentage',area:'all',start:2018,end:2025,entities:[],search:'',detail:null};
 let exReady = false;
 let exLastRows = [];
 const exText = key => EX_TEXT[state.lang][key] || key;
@@ -87,9 +87,11 @@ function exSetup() {
   const host = document.querySelector('#explore');
   host.addEventListener('click', event => {
     const lang = event.target.closest('[data-ex-language]');
-    if (lang) { exState.language=lang.dataset.exLanguage; exRender(); return; }
+    if (lang) { exState.language=lang.dataset.exLanguage; exState.detail=null; exRender(); return; }
     const platform = event.target.closest('[data-ex-platform]');
-    if (platform) { exState.platform=platform.dataset.exPlatform; exRender(); return; }
+    if (platform) { exState.platform=platform.dataset.exPlatform; exState.detail=null; exRender(); return; }
+    const metric = event.target.closest('[data-ex-metric]');
+    if (metric) { exState.metric=metric.dataset.exMetric; exState.detail=null; exRender(); return; }
     const add = event.target.closest('[data-ex-add]');
     if (add) {
       if (exState.entities.length<4 && !exState.entities.includes(add.dataset.exAdd)) exState.entities.push(add.dataset.exAdd);
@@ -98,7 +100,7 @@ function exSetup() {
     const remove = event.target.closest('[data-ex-remove]');
     if (remove) { exState.entities=exState.entities.filter(id=>id!==remove.dataset.exRemove); exRender(); return; }
     if (event.target.closest('#explore-reset')) {
-      Object.assign(exState,{language:'pt',platform:'both',area:'all',start:2018,end:2025,entities:[],search:'',detail:null});
+      Object.assign(exState,{language:'pt',platform:'both',metric:'percentage',area:'all',start:2018,end:2025,entities:[],search:'',detail:null});
       document.querySelector('#explore-search').value=''; exRender(); return;
     }
     const point = event.target.closest('[data-ex-point]');
@@ -128,12 +130,14 @@ function exRenderControls() {
   document.querySelectorAll('[data-explore-i18n]').forEach(el=>el.textContent=exText(el.dataset.exploreI18n));
   document.querySelector('#explore-languages').setAttribute('aria-label',exText('language'));
   document.querySelector('#explore-platforms').setAttribute('aria-label',exText('platform'));
+  document.querySelector('#explore-metrics').setAttribute('aria-label',exText('metric'));
   document.querySelector('#explore-start').setAttribute('aria-label',exText('startYear'));
   document.querySelector('#explore-end').setAttribute('aria-label',exText('endYear'));
   const languageHost=document.querySelector('#explore-languages');
   languageHost.innerHTML=['zh','pt','en'].map(l=>`<button type="button" data-ex-language="${l}" class="${l===exState.language?'active':''}" aria-pressed="${l===exState.language}">${exText(l)}</button>`).join('');
   const platformHost=document.querySelector('#explore-platforms');
   platformHost.innerHTML=['both','press','facebook'].map(p=>`<button type="button" data-ex-platform="${p}" class="${p===exState.platform?'active':''}" aria-pressed="${p===exState.platform}">${exText(p)}</button>`).join('');
+  document.querySelector('#explore-metrics').innerHTML=['percentage','count'].map(m=>`<button type="button" data-ex-metric="${m}" class="${m===exState.metric?'active':''}" aria-pressed="${m===exState.metric}">${exText(m)}</button>`).join('');
   const areas=[{id:'all',name:{zh:exText('allAreas'),en:exText('allAreas'),pt:exText('allAreas')}},...state.data.areas.filter(a=>a.id!=='OVERALL')];
   document.querySelector('#explore-area').innerHTML=areas.map(a=>`<option value="${a.id}" ${a.id===exState.area?'selected':''}>${exH(a.id==='all'?exText('allAreas'):a.name[state.lang])}</option>`).join('');
   for(const [id,value] of [['explore-start',exState.start],['explore-end',exState.end]]) {
@@ -168,21 +172,26 @@ function exPlotPanel(series, allRows, panelId) {
   const years=Array.from({length:exState.end-exState.start+1},(_,i)=>exState.start+i);
   const left=66,right=897,top=22,bottom=278,height=bottom-top;
   const x=y=>left+(years.length===1?.5:(y-exState.start)/(years.length-1))*(right-left);
-  const yy=p=>bottom-p/100*height;
-  const ticks=[0,25,50,75,100].map(v=>`<g><line x1="${left}" y1="${yy(v)}" x2="${right}" y2="${yy(v)}" stroke="#dce3e8"/><text x="${left-12}" y="${yy(v)+5}" text-anchor="end" class="svg-tick">${v}%</text></g>`).join('');
+  const maxCount=Math.max(1,...series.flatMap(s=>[...s.years.values()].map(r=>r.present)));
+  const rawStep=maxCount/4, magnitude=10**Math.floor(Math.log10(rawStep));
+  const step=[1,2,5,10].find(v=>v>=rawStep/magnitude)*magnitude;
+  const axisMax=exState.metric==='count'?step*4:100;
+  const value=r=>exState.metric==='count'?r.present:r.present/r.n*100;
+  const yy=v=>bottom-v/axisMax*height;
+  const ticks=Array.from({length:5},(_,i)=>i*axisMax/4).map(v=>`<g><line x1="${left}" y1="${yy(v)}" x2="${right}" y2="${yy(v)}" stroke="#dce3e8"/><text x="${left-12}" y="${yy(v)+5}" text-anchor="end" class="svg-tick">${exState.metric==='count'?fmt(v):v+'%'}</text></g>`).join('');
   const yearsSvg=years.map(year=>`<text x="${x(year)}" y="${bottom+31}" text-anchor="middle" class="svg-year">${year}</text>`).join('');
   const strokes=series.map((s,i)=>{
     const entityIndex=exState.entities.indexOf(s.id);
     const color=exState.entities.length?EX_ENTITY_COLORS[Math.max(0,entityIndex)]:(s.platform==='press'?'#315f83':'#d67822');
     const ordered=years.map(year=>s.years.get(year)||null);
     let path='',drawing=false;
-    ordered.forEach((r,j)=>{if(!r){drawing=false;return;}path+=`${drawing?' L':' M'}${x(years[j]).toFixed(1)} ${yy(r.present/r.n*100).toFixed(1)}`;drawing=true;});
+    ordered.forEach((r,j)=>{if(!r){drawing=false;return;}path+=`${drawing?' L':' M'}${x(years[j]).toFixed(1)} ${yy(value(r)).toFixed(1)}`;drawing=true;});
     const dash=s.platform==='facebook'&&exState.entities.length?'8 5':'';
     const label=`${s.name} · ${exText(s.platform)}`;
     const points=ordered.map((r,j)=>{
       if(!r)return '';
       const globalIndex=allRows.indexOf(r),rate=exPct(r.present,r.n);
-      return `<circle cx="${x(years[j])}" cy="${yy(r.present/r.n*100)}" r="6.5" fill="${color}" stroke="white" stroke-width="2" tabindex="0" role="button" data-ex-point="${globalIndex}" aria-label="${exH(label)} ${years[j]}: ${rate}, ${r.present}/${r.n}"><title>${exH(label)} · ${years[j]} · ${rate} (${fmt(r.present)}/${fmt(r.n)})</title></circle>`;
+      return `<circle cx="${x(years[j])}" cy="${yy(value(r))}" r="6.5" fill="${color}" stroke="white" stroke-width="2" tabindex="0" role="button" data-ex-point="${globalIndex}" aria-label="${exH(label)} ${years[j]}: ${rate}, ${r.present}/${r.n}"><title>${exH(label)} · ${years[j]} · ${rate} (${fmt(r.present)}/${fmt(r.n)})</title></circle>`;
     }).join('');
     return `<g><path d="${path.trim()}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" ${dash?`stroke-dasharray="${dash}"`:''}/>${points}</g>`;
   }).join('');
@@ -197,7 +206,7 @@ function exRenderChart() {
   const host=document.querySelector('#explore-chart');
   if(!total){host.innerHTML=`<p class="explore-empty">${exText('noData')}</p>`;document.querySelector('#explore-table').innerHTML='';return;}
   const allSeries=exSeries(rows);
-  const split=exState.entities.length>1&&exState.platform==='both';
+  const split=exState.platform==='both'&&(exState.entities.length>1||exState.metric==='count');
   const panels=split?['press','facebook']:['both'];
   host.innerHTML=panels.map(panel=>{
     const series=panel==='both'?allSeries:allSeries.filter(s=>s.platform===panel);

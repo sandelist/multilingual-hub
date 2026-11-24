@@ -92,6 +92,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1871da;outline-offset:3p
 .entity-select-rate small,.trend-row small{color:#596875;font-size:12px;font-weight:500}
 .entity-trend{background:#f7f9fb;border:1px solid var(--line);border-radius:6px;margin-top:20px;padding:20px;max-width:780px}
 .entity-trend h4{font-size:19px;margin:0 0 15px}
+.entity-trend-svg{display:block;width:100%;height:auto;overflow:visible}
+.entity-trend-svg circle{cursor:help}
+.entity-trend-svg circle:focus-visible{outline:none;stroke:#111;stroke-width:3}
+.entity-trend-data{margin-top:8px}
+.entity-trend-data summary{cursor:pointer;font-weight:700;color:#315f83;padding:8px 0}
 .trend-header,.trend-row{display:grid;grid-template-columns:75px 1fr 1fr;gap:12px;padding:8px 5px}
 .trend-header{font-weight:800;border-bottom:1px solid #bdc9d2}
 .trend-row{border-bottom:1px solid #e1e8ed}
