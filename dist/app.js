@@ -54,7 +54,7 @@ const keywordNames = {
 };
 const patternColors={'01_zh':'#315f83','02_en':'#e5a425','03_pt':'#ad3e54','04_zh+en':'#7dabcc','05_zh+pt':'#dd8790','06_en+pt':'#4d9c8e','07_zh+en+pt':'#755aa2','blank':'#aab4bd'};
 const requestedLang=new URLSearchParams(location.search).get('lang');
-const state={lang:['zh','en','pt'].includes(requestedLang)?requestedLang:(localStorage.getItem('macaoLanguage')||'zh'),data:null,platform:'press',year:2020,areaLanguage:'pt',selectedArea:null,areaYear:'all',selectedEntity:null,topicPanel:1,topicSort:'difference',topicMin:300,highlight:null};
+const state={lang:['zh','en','pt'].includes(requestedLang)?requestedLang:(localStorage.getItem('macaoLanguage')||'zh'),data:null,platform:'press',year:2020,areaLanguage:'pt',selectedArea:null,areaYear:'all',selectedEntity:null,entitySort:'count_desc',topicPanel:1,topicSort:'difference',topicMin:300,highlight:null};
 const $=s=>document.querySelector(s);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tx(key){return T[state.lang][key]||key;}
@@ -103,7 +103,18 @@ function renderAreaDetail(){
   const entities=ids.map(id=>{
     const rows=all.filter(r=>r.entity===id),active=rows.filter(r=>state.areaYear==='all'||r.year===state.areaYear);
     return {id,name:rows[0].name[state.lang]||rows[0].name.en,press:sumRows(active,'press'),facebook:sumRows(active,'facebook')};
-  }).sort((a,b)=>(b.press.n+b.facebook.n)-(a.press.n+a.facebook.n));
+  }).sort((a,b)=>{
+    const [field,direction]=state.entitySort.split('_');
+    if(field==='name')return a.name.localeCompare(b.name,state.lang==='zh'?'zh-Hant':state.lang)*(direction==='asc'?1:-1);
+    const value=e=>field==='count'?e.press.n+e.facebook.n:e[field].pct;
+    const av=value(a),bv=value(b);
+    if(av===null)return bv===null?0:1;
+    if(bv===null)return -1;
+    return (direction==='desc'?bv-av:av-bv)||a.name.localeCompare(b.name,state.lang==='zh'?'zh-Hant':state.lang);
+  });
+  const sortLabels={zh:['發稿量','新聞稿比例','Facebook比例','名稱'],en:['Item count','Press-release rate','Facebook rate','Name'],pt:['Número de itens','Percentagem dos comunicados','Percentagem no Facebook','Nome']}[state.lang];
+  const orderLabels={zh:['高至低','低至高'],en:['High to low','Low to high'],pt:['Decrescente','Crescente']}[state.lang];
+  const sortOptions=['count','press','facebook','name'].flatMap((field,i)=>['desc','asc'].map((direction,j)=>`<option value="${field}_${direction}" ${state.entitySort===`${field}_${direction}`?'selected':''}>${sortLabels[i]} · ${field==='name'?(j?'A–Z':'Z–A'):orderLabels[j]}</option>`)).join('');
   const entityList=entities.map(e=>`<button type="button" class="entity-select ${state.selectedEntity===e.id?'active':''}" data-entity="${e.id}" aria-pressed="${state.selectedEntity===e.id}"><span class="entity-select-name">${escapeHtml(e.name)}</span><span class="entity-select-rate"><i class="key-press"></i>${rateLabel(e.press)}</span><span class="entity-select-rate"><i class="key-facebook"></i>${rateLabel(e.facebook)}</span></button>`).join('');
   let trend='';
   if(state.selectedEntity){
@@ -113,8 +124,9 @@ function renderAreaDetail(){
       trend=`<div class="entity-trend"><h4>${escapeHtml(template(tx('entityDrilldown'),{entity:item.name[state.lang]||item.name.en}))}</h4>${renderEntityTrend(rows)}<details class="entity-trend-data"><summary>${tx('allYears')}</summary><div class="trend-header"><span></span><span>${tx('press')}</span><span>${tx('facebook')}</span></div>${Array.from({length:8},(_,i)=>2018+i).map(year=>`<div class="trend-row"><strong>${year}</strong><span>${rateLabel(sumRows(rows,'press',year))}</span><span>${rateLabel(sumRows(rows,'facebook',year))}</span></div>`).join('')}</details></div>`;
     }
   }
-  host.innerHTML=`<div class="area-detail-head"><h3>${escapeHtml(template(tx('areaDrilldown'),{area:name,language:tx(lang==='pt'?'portuguese':'english')}))}</h3><button type="button" class="close-detail" id="close-area-detail">${tx('closeDetails')} ×</button></div><div class="area-key detail-key"><span><i class="key-press"></i>${tx('press')}</span><span><i class="key-facebook"></i>${tx('facebook')}</span></div><div class="area-year-strip">${yearButtons}</div><div class="entity-table-head"><span></span><span>${tx('press')}</span><span>${tx('facebook')}</span></div><div class="entity-select-list">${entityList||`<p>${tx('noObservations')}</p>`}</div>${trend}`;
+  host.innerHTML=`<div class="area-detail-head"><h3>${escapeHtml(template(tx('areaDrilldown'),{area:name,language:tx(lang==='pt'?'portuguese':'english')}))}</h3><div class="area-detail-actions"><select id="entity-sort" aria-label="${escapeHtml({zh:'機構排序',en:'Sort entities',pt:'Ordenar entidades'}[state.lang])}">${sortOptions}</select><button type="button" class="close-detail" id="close-area-detail">${tx('closeDetails')} ×</button></div></div><div class="area-key detail-key"><span><i class="key-press"></i>${tx('press')}</span><span><i class="key-facebook"></i>${tx('facebook')}</span></div><div class="area-year-strip">${yearButtons}</div><div class="entity-table-head"><span></span><span>${tx('press')}</span><span>${tx('facebook')}</span></div><div class="entity-select-list">${entityList||`<p>${tx('noObservations')}</p>`}</div>${trend}`;
   host.querySelector('#close-area-detail').addEventListener('click',()=>{state.selectedArea=null;state.selectedEntity=null;renderAreas();});
+  host.querySelector('#entity-sort').addEventListener('change',event=>{state.entitySort=event.target.value;renderAreaDetail();});
   host.querySelectorAll('[data-area-year]').forEach(b=>b.addEventListener('click',()=>{state.areaYear=b.dataset.areaYear==='all'?'all':Number(b.dataset.areaYear);state.selectedEntity=null;renderAreaDetail();}));
   host.querySelectorAll('[data-entity]').forEach(b=>b.addEventListener('click',()=>{state.selectedEntity=state.selectedEntity===b.dataset.entity?null:b.dataset.entity;renderAreaDetail();}));
 }
