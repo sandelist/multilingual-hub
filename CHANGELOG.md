@@ -15,3 +15,4 @@ Work on `codex/interactive-redesign` retains the baseline and source datasets.
 - Contextual chart values now appear in a consistent viewport-aware tooltip on hover, touch or keyboard focus, using the same underlying count and denominator already present in each rendered item.
 - The currently filtered institutional chart can now be exported as standalone SVG or high-resolution PNG, with title, scope, legend, axes, period and source in the exported graphic.
 - Policy-area institution lists can now be sorted by output volume, press-release rate, Facebook rate or name in both directions.
+- The Methods & Data section now credits Bess Che and Davis Ip. A formal citation and upstream dataset version remain pending owner confirmation. Mobile year selectors no longer truncate their values.

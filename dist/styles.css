@@ -238,6 +238,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1871da;outline-offset:3p
 @media(max-width:760px){.download-figure-row{display:block}.download-figure-row>span{justify-content:flex-start;margin-top:7px}.download-extra-links{display:grid;grid-template-columns:1fr 1fr}.download-extra-links a{line-height:1.2}}
 @media(max-width:760px){.explorer-control:nth-child(3),.explorer-control:nth-child(4){grid-column:1/-1}.year-selects select{width:calc(50% - 12px);min-width:0}.explore-reset{width:max-content}}
 @media(max-width:760px){#explore-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;white-space:normal}#explore-platforms button{min-width:0;min-height:43px;white-space:normal;line-height:1.15;overflow-wrap:normal;padding:5px 5px}#explore-languages{white-space:normal}}
+@media(max-width:760px){.explorer-control:nth-child(5){grid-column:1/-1}.year-selects select{width:100px;flex:0 0 100px}}
 .hero-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hero-num{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-width:0;padding:16px 18px}
 .hero-num strong{font-size:clamp(34px,3vw,48px)}
