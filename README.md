@@ -6,6 +6,8 @@ The current public website is [hosted on Sites](https://macao-multilingual-hub-2
 
 The presentation uses the ash-canvas, editorial-type, geometric-accent and pill-control direction of the user-supplied [Composer style reference](https://styles.refero.design/style/1e675740-7935-4a49-b4c8-e5aa9fda06dd). Chart colours retain their research-data meaning rather than serving as decoration.
 
+The current release and its validation limits are recorded in [`docs/RELEASE_20261124.md`](docs/RELEASE_20261124.md); the original site and rollback procedure are documented in [`docs/BASELINE.md`](docs/BASELINE.md).
+
 ## Data and scope
 
 `source_data/` contains copies of the six conference-plot tables, policy-area mapping, and three aggregate drill-down tables: `entity_year_language.csv`, `entity_year_patterns.csv`, and `keywords_expanded.csv`. The word-or-term table has 49 selected positive-association rows, each matching at least 300 items. `scripts/build_data.py` joins these inputs into `dist/data/dashboard.json` and copies the CSVs for download. `dist/figures/` contains the six matching PNG and SVG graphics. The site itself has no runtime data service or external JavaScript dependency.
