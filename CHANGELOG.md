@@ -13,3 +13,4 @@ Work on `codex/interactive-redesign` retains the baseline and source datasets.
 - Explorer language, metric, platform, area, year range, selected entities and interface language can be restored from a validated shareable URL; a compact copy-link control is provided.
 - Term association panels can now exclude terms supported by fewer than 500 or 1,000 matching items without changing the underlying analysis.
 - Contextual chart values now appear in a consistent viewport-aware tooltip on hover, touch or keyboard focus, using the same underlying count and denominator already present in each rendered item.
+- The currently filtered institutional chart can now be exported as standalone SVG or high-resolution PNG, with title, scope, legend, axes, period and source in the exported graphic.

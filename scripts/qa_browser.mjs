@@ -71,6 +71,8 @@ await evaluate('document.querySelector("[data-platform=facebook]").click()');
 assert(await evaluate('document.querySelector("#annual-detail").textContent.includes("2025")') === true, 'Annual platform interaction failed');
 if (!await evaluate('document.querySelectorAll("#explore-chart svg").length')) console.log('Explorer debug:',await evaluate('typeof window.renderExplorer'),await evaluate('document.querySelector("main").innerText.slice(0,500)'),await evaluate('document.querySelector("#explore-chart")?.innerHTML.slice(0,300)'));
 assert(await evaluate('document.querySelectorAll("#explore-chart svg").length') > 0, 'Explorer chart missing');
+assert(await evaluate('exBuildExportSvg().includes("2018–2025") && exBuildExportSvg().includes("gov.mo")')===true,'Filtered chart export lacks period or source');
+assert(await evaluate('(async()=>{const blob=new Blob([exBuildExportSvg()],{type:"image/svg+xml"}),url=URL.createObjectURL(blob),img=new Image();const ok=await new Promise(resolve=>{img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=url});URL.revokeObjectURL(url);return ok})()')===true,'Exported SVG cannot render as PNG');
 await evaluate('document.querySelector("[data-ex-metric=count]").click()');
 assert(await evaluate('exState.metric') === 'count', 'Count view did not activate');
 assert(await evaluate('document.querySelectorAll(".explore-panel").length') === 2, 'Count view must separate platforms');

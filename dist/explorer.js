@@ -132,6 +132,8 @@ function exSetup() {
     const point = event.target.closest('[data-ex-point]');
     if (point) { exState.detail=Number(point.dataset.exPoint); exRenderChart(); return; }
     if (event.target.closest('#explore-download')) { exDownload(); return; }
+    if (event.target.closest('#explore-export-svg')) { exExportChart('svg'); return; }
+    if (event.target.closest('#explore-export-png')) { exExportChart('png'); return; }
     if (event.target.closest('#explore-copy-link')) { navigator.clipboard.writeText(location.href).then(()=>{const button=document.querySelector('#explore-copy-link');button.textContent=exText('copied');setTimeout(()=>{button.textContent=exText('copyLink')},1600)}); return; }
   });
   host.addEventListener('change', event => {
@@ -158,6 +160,8 @@ function exRenderControls() {
   document.querySelector('#explore-languages').setAttribute('aria-label',exText('language'));
   document.querySelector('#explore-platforms').setAttribute('aria-label',exText('platform'));
   document.querySelector('#explore-metrics').setAttribute('aria-label',exText('metric'));
+  document.querySelector('#explore-export-svg').setAttribute('aria-label',`${exText('download')} · SVG`);
+  document.querySelector('#explore-export-png').setAttribute('aria-label',`${exText('download')} · PNG`);
   document.querySelector('#explore-start').setAttribute('aria-label',exText('startYear'));
   document.querySelector('#explore-end').setAttribute('aria-label',exText('endYear'));
   const languageHost=document.querySelector('#explore-languages');
@@ -287,6 +291,33 @@ function exDownload() {
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download=`macao_language_${exState.language}_${exState.start}_${exState.end}_comparison.csv`;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exBuildExportSvg(){
+  const panels=[...document.querySelectorAll('#explore-chart .explore-panel')].filter(p=>p.querySelector('svg'));
+  if(!panels.length)return null;
+  const area=exState.area==='all'?exText('allAreas'):state.data.areas.find(a=>a.id===exState.area)?.name[state.lang];
+  const subtitle=`${exText(exState.language)} · ${exText(exState.metric)} · ${area} · ${exState.start}–${exState.end}`;
+  const panelHeight=520,height=130+panelHeight*panels.length;
+  const content=panels.map((panel,index)=>{
+    const top=100+index*panelHeight,heading=panel.querySelector('h4')?.textContent||exText(exState.platform);
+    const legends=[...panel.querySelectorAll('.explore-legend-item')].map((item,i)=>{
+      const color=item.querySelector('i')?.style.getPropertyValue('--series')||'#315f83';
+      return `<line x1="40" y1="${top+46+i*21}" x2="64" y2="${top+46+i*21}" stroke="${color}" stroke-width="4"/><text x="73" y="${top+51+i*21}" font-size="15">${exH(item.textContent)}</text>`;
+    }).join('');
+    const chartTop=top+58+Math.max(1,panel.querySelectorAll('.explore-legend-item').length)*21;
+    return `<text x="40" y="${top+17}" font-size="21" font-weight="700">${exH(heading)}</text>${legends}<g transform="translate(0,${chartTop})">${panel.querySelector('svg').innerHTML}</g><text x="480" y="${chartTop+345}" text-anchor="middle" font-size="15">${exH(exText('years'))} · ${exH(exText(exState.metric))}</text>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${height}" viewBox="0 0 1000 ${height}"><style>text{font-family:Arial,sans-serif;fill:#172d3e}.svg-tick,.svg-year{font-size:15px}</style><rect width="100%" height="100%" fill="#fff"/><text x="40" y="40" font-size="25" font-weight="700">${exH(exText('trend').replace('{language}',exText(exState.language)))}</text><text x="40" y="68" font-size="16">${exH(subtitle)}</text>${content}<text x="40" y="${height-24}" font-size="13">gov.mo / ${exH(exText('facebook'))} · 2018–2025</text></svg>`;
+}
+function exExportChart(format){
+  const markup=exBuildExportSvg();if(!markup)return;
+  const stem=`macao_${exState.language}_${exState.metric}_${exState.start}-${exState.end}`;
+  const save=(blob,ext)=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${stem}.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+  if(format==='svg'){save(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}),'svg');return;}
+  const img=new Image(),source=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}));
+  img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=img.width*2;canvas.height=img.height*2;const ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.drawImage(img,0,0);canvas.toBlob(blob=>{if(blob)save(blob,'png');URL.revokeObjectURL(source)},'image/png')};
+  img.onerror=()=>URL.revokeObjectURL(source);
+  img.src=source;
 }
 function exRender() {exRenderControls();exRenderChart();exRenderProfiles();exSyncURL();}
 window.renderExplorer=()=>{if(!state.data?.entity_patterns)return;exSetup();exRender();};
