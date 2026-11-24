@@ -11,3 +11,4 @@ Work on `codex/interactive-redesign` retains the baseline and source datasets.
 - The entity-year explorer now switches between percentages and absolute language-present counts. Count mode uses separate aligned panels for the two platforms so their different volumes do not hide one another.
 - Area-to-entity drill-down now uses a two-platform annual line chart; exact yearly percentages and denominators remain in an expandable table. Missing observations stay unplotted rather than appearing as zero.
 - Explorer language, metric, platform, area, year range, selected entities and interface language can be restored from a validated shareable URL; a compact copy-link control is provided.
+- Term association panels can now exclude terms supported by fewer than 500 or 1,000 matching items without changing the underlying analysis.

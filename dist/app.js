@@ -54,7 +54,7 @@ const keywordNames = {
 };
 const patternColors={'01_zh':'#315f83','02_en':'#e5a425','03_pt':'#ad3e54','04_zh+en':'#7dabcc','05_zh+pt':'#dd8790','06_en+pt':'#4d9c8e','07_zh+en+pt':'#755aa2','blank':'#aab4bd'};
 const requestedLang=new URLSearchParams(location.search).get('lang');
-const state={lang:['zh','en','pt'].includes(requestedLang)?requestedLang:(localStorage.getItem('macaoLanguage')||'zh'),data:null,platform:'press',year:2020,areaLanguage:'pt',selectedArea:null,areaYear:'all',selectedEntity:null,topicPanel:1,topicSort:'difference',highlight:null};
+const state={lang:['zh','en','pt'].includes(requestedLang)?requestedLang:(localStorage.getItem('macaoLanguage')||'zh'),data:null,platform:'press',year:2020,areaLanguage:'pt',selectedArea:null,areaYear:'all',selectedEntity:null,topicPanel:1,topicSort:'difference',topicMin:300,highlight:null};
 const $=s=>document.querySelector(s);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tx(key){return T[state.lang][key]||key;}
@@ -139,8 +139,12 @@ function renderTopics(){
   $('#topic-controls').innerHTML=labels.map((label,i)=>`<button type="button" data-panel="${i+1}" class="${state.topicPanel===i+1?'active':''}" aria-pressed="${state.topicPanel===i+1}">${tx(label)}</button>`).join('');
   document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{state.topicPanel=Number(b.dataset.panel);renderTopics();}));
   document.querySelectorAll('[data-topic-sort]').forEach(b=>{b.classList.toggle('active',b.dataset.topicSort===state.topicSort);b.setAttribute('aria-pressed',String(b.dataset.topicSort===state.topicSort));});
-  const rows=state.data.keywords.filter(r=>r.panel===state.topicPanel).sort((a,b)=>state.topicSort==='frequency'?b.matching_n-a.matching_n:b.difference_pp-a.difference_pp);
-  const baseline=rows[0].baseline,max=[100,70,12,65][state.topicPanel-1];
+  const panelRows=state.data.keywords.filter(r=>r.panel===state.topicPanel);
+  const rows=panelRows.filter(r=>r.matching_n>=state.topicMin).sort((a,b)=>state.topicSort==='frequency'?b.matching_n-a.matching_n:b.difference_pp-a.difference_pp);
+  const baseline=panelRows[0].baseline,max=[100,70,12,65][state.topicPanel-1];
+  $('#topic-min').value=String(state.topicMin);
+  $('#topic-min').setAttribute('aria-label',{zh:'最少符合項目',en:'Minimum matching items',pt:'Número mínimo de itens correspondentes'}[state.lang]);
+  if(!rows.length){$('#topic-chart').innerHTML=`<p class="explore-empty">${tx('noObservations')}</p>`;return;}
   $('#topic-chart').innerHTML=`<div class="topic-heading"><p>${template(tx('topicBenchmark'),{rate:new Intl.NumberFormat(state.lang==='pt'?'pt-PT':'en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}).format(baseline)})}</p></div><div class="topic-list">${rows.map(r=>{
     const descriptor=state.lang==='zh'?'':(keywordNames[r.keyword]||[])[state.lang==='pt'?1:0];
     const language=tx(state.topicPanel%2?'portuguese':'english');
@@ -173,5 +177,6 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{state.platform=b.dataset.platform;state.year=state.platform==='press'?2020:2025;renderAnnual();}));
 document.querySelectorAll('[data-area-language]').forEach(b=>b.addEventListener('click',()=>{state.areaLanguage=b.dataset.areaLanguage;renderAreas();}));
 document.querySelectorAll('[data-topic-sort]').forEach(b=>b.addEventListener('click',()=>{state.topicSort=b.dataset.topicSort;renderTopics();}));
+document.querySelector('#topic-min').addEventListener('change',event=>{state.topicMin=Number(event.target.value);renderTopics();});
 document.querySelectorAll('a[href="#method"]').forEach(a=>a.addEventListener('click',()=>{$('#method details').open=true;}));
 fetch('data/dashboard.json').then(r=>{if(!r.ok)throw new Error('Data unavailable');return r.json()}).then(data=>{state.data=data;setLanguage(['zh','en','pt'].includes(state.lang)?state.lang:'en')}).catch(err=>{document.querySelector('main').innerHTML=`<div class="shell" style="padding:80px 20px"><h1>Data could not be loaded</h1><p>${escapeHtml(err.message)}</p></div>`;});

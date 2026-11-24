@@ -104,6 +104,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1871da;outline-offset:3p
 .topic-sort{display:flex;gap:7px;margin:-10px 0 22px}
 .topic-sort button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700}
 .topic-sort button.active{background:#eaf3ff;border-color:#1871da;color:#164f83}
+.topic-sort select{margin-left:auto;border:1px solid #aebbc6;border-radius:5px;background:#fff;color:#172d3e;padding:6px 10px;font-size:14px;font-weight:700}
 .topic-list{gap:12px}
 .topic-row{grid-template-columns:minmax(175px,27%) minmax(0,1fr) 195px}
 .topic-value small{font-weight:600}
