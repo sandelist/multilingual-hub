@@ -53,7 +53,8 @@ const keywordNames = {
   '煙花':['Fireworks','Fogo-de-artifício'],'運動員':['Athletes','Atletas'],'藝術':['Arts','Artes']
 };
 const patternColors={'01_zh':'#315f83','02_en':'#e5a425','03_pt':'#ad3e54','04_zh+en':'#7dabcc','05_zh+pt':'#dd8790','06_en+pt':'#4d9c8e','07_zh+en+pt':'#755aa2','blank':'#aab4bd'};
-const state={lang:localStorage.getItem('macaoLanguage')||'zh',data:null,platform:'press',year:2020,areaLanguage:'pt',selectedArea:null,areaYear:'all',selectedEntity:null,topicPanel:1,topicSort:'difference',highlight:null};
+const requestedLang=new URLSearchParams(location.search).get('lang');
+const state={lang:['zh','en','pt'].includes(requestedLang)?requestedLang:(localStorage.getItem('macaoLanguage')||'zh'),data:null,platform:'press',year:2020,areaLanguage:'pt',selectedArea:null,areaYear:'all',selectedEntity:null,topicPanel:1,topicSort:'difference',highlight:null};
 const $=s=>document.querySelector(s);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tx(key){return T[state.lang][key]||key;}

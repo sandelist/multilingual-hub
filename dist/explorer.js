@@ -8,7 +8,7 @@ const EX_TEXT = {
     trend:'{language}趨勢',scope:'{press}篇新聞稿 · {facebook}篇Facebook貼文',scopePress:'{press}篇新聞稿',scopeFacebook:'{facebook}篇Facebook貼文',
     noData:'這些篩選條件下沒有資料',limit:'最多比較四個機構',
     selected:'已選擇',remove:'移除',rate:'比例',present:'符合語言',total:'項目數',
-    showData:'各年數字與樣本量',download:'下載目前數據 · CSV',downloadAll:'下載機構彙總數據 · CSV',
+    showData:'各年數字與樣本量',download:'下載目前數據 · CSV',downloadAll:'下載機構彙總數據 · CSV',copyLink:'複製連結',copied:'已複製',
     profile:'機構概況',allLanguages:'三種語言',patterns:'語言組合',noPosts:'無合資格資料',
     selectedMetric:'所選語言',press:'新聞稿',facebook:'Facebook貼文',
     pressVersion:'版本',facebookText:'文字',
@@ -21,7 +21,7 @@ const EX_TEXT = {
     trend:'{language} trend',scope:'{press} press releases · {facebook} Facebook posts',scopePress:'{press} press releases',scopeFacebook:'{facebook} Facebook posts',
     noData:'No observations for these filters',limit:'Compare up to four entities',
     selected:'Selected',remove:'Remove',rate:'Rate',present:'With language',total:'Items',
-    showData:'Yearly counts and sample sizes',download:'Download current data · CSV',downloadAll:'Download entity summary · CSV',
+    showData:'Yearly counts and sample sizes',download:'Download current data · CSV',downloadAll:'Download entity summary · CSV',copyLink:'Copy link',copied:'Copied',
     profile:'Entity profile',allLanguages:'All three languages',patterns:'Language patterns',noPosts:'No eligible observations',
     selectedMetric:'Selected language',press:'Press releases',facebook:'Facebook posts',
     pressVersion:'versions',facebookText:'post text',
@@ -34,7 +34,7 @@ const EX_TEXT = {
     trend:'Tendência: {language}',scope:'{press} comunicados · {facebook} publicações no Facebook',scopePress:'{press} comunicados',scopeFacebook:'{facebook} publicações no Facebook',
     noData:'Sem observações para estes filtros',limit:'Compare até quatro entidades',
     selected:'Seleccionadas',remove:'Remover',rate:'Percentagem',present:'Com a língua',total:'Itens',
-    showData:'Contagens e amostras anuais',download:'Descarregar dados actuais · CSV',downloadAll:'Descarregar resumo por entidade · CSV',
+    showData:'Contagens e amostras anuais',download:'Descarregar dados actuais · CSV',downloadAll:'Descarregar resumo por entidade · CSV',copyLink:'Copiar ligação',copied:'Copiado',
     profile:'Perfil da entidade',allLanguages:'Três línguas',patterns:'Combinações linguísticas',noPosts:'Sem observações elegíveis',
     selectedMetric:'Língua seleccionada',press:'Comunicados',facebook:'Publicações no Facebook',
     pressVersion:'versões',facebookText:'texto da publicação',
@@ -50,6 +50,31 @@ const EX_ENTITY_COLORS = ['#315f83','#ad3e54','#755aa2','#25836d'];
 const exState = {language:'pt',platform:'both',metric:'percentage',area:'all',start:2018,end:2025,entities:[],search:'',detail:null};
 let exReady = false;
 let exLastRows = [];
+function exLoadURL(){
+  const q=new URLSearchParams(location.search),valid=(key,values)=>values.includes(q.get(key))?q.get(key):null;
+  exState.language=valid('language',['zh','pt','en'])||exState.language;
+  exState.platform=valid('platform',['both','press','facebook'])||exState.platform;
+  exState.metric=valid('metric',['percentage','count'])||exState.metric;
+  const area=q.get('area');if(area&&state.data.areas.some(a=>a.id===area&&area!=='OVERALL'))exState.area=area;
+  const start=Number(q.get('from')),end=Number(q.get('to'));
+  if(Number.isInteger(start)&&start>=2018&&start<=2025)exState.start=start;
+  if(Number.isInteger(end)&&end>=2018&&end<=2025)exState.end=end;
+  if(exState.start>exState.end)exState.end=exState.start;
+  exState.entities=(q.get('entities')||'').split(',').filter(id=>state.data.entity_meta[id]&&(exState.area==='all'||state.data.entity_meta[id].area===exState.area)).slice(0,4);
+}
+function exSyncURL(){
+  const url=new URL(location.href),q=url.searchParams;
+  for(const key of ['lang','language','platform','metric','area','from','to','entities'])q.delete(key);
+  if(state.lang!=='zh')q.set('lang',state.lang);
+  if(exState.language!=='pt')q.set('language',exState.language);
+  if(exState.platform!=='both')q.set('platform',exState.platform);
+  if(exState.metric!=='percentage')q.set('metric',exState.metric);
+  if(exState.area!=='all')q.set('area',exState.area);
+  if(exState.start!==2018)q.set('from',String(exState.start));
+  if(exState.end!==2025)q.set('to',String(exState.end));
+  if(exState.entities.length)q.set('entities',exState.entities.join(','));
+  history.replaceState(null,'',url);
+}
 const exText = key => EX_TEXT[state.lang][key] || key;
 const exH = s => escapeHtml(s);
 const exMeta = id => state.data.entity_meta[id];
@@ -83,6 +108,7 @@ function exCurrentRows() {
 }
 function exSetup() {
   if (exReady) return;
+  exLoadURL();
   exReady = true;
   const host = document.querySelector('#explore');
   host.addEventListener('click', event => {
@@ -106,6 +132,7 @@ function exSetup() {
     const point = event.target.closest('[data-ex-point]');
     if (point) { exState.detail=Number(point.dataset.exPoint); exRenderChart(); return; }
     if (event.target.closest('#explore-download')) { exDownload(); return; }
+    if (event.target.closest('#explore-copy-link')) { navigator.clipboard.writeText(location.href).then(()=>{const button=document.querySelector('#explore-copy-link');button.textContent=exText('copied');setTimeout(()=>{button.textContent=exText('copyLink')},1600)}); return; }
   });
   host.addEventListener('change', event => {
     if (event.target.id==='explore-area') {
@@ -261,5 +288,5 @@ function exDownload() {
   link.href=url;link.download=`macao_language_${exState.language}_${exState.start}_${exState.end}_comparison.csv`;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function exRender() {exRenderControls();exRenderChart();exRenderProfiles();}
+function exRender() {exRenderControls();exRenderChart();exRenderProfiles();exSyncURL();}
 window.renderExplorer=()=>{if(!state.data?.entity_patterns)return;exSetup();exRender();};

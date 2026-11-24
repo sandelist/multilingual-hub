@@ -167,5 +167,9 @@ for (const lang of ['en','pt']) {
   await screenshot(`/tmp/macao-hub-mobile-annual-${lang}.png`);
   assert(await evaluate('document.documentElement.scrollWidth <= window.innerWidth + 3'), `${lang} mobile overflow`);
 }
+await send('Page.navigate',{url:(process.env.SITE_BASE_URL||'http://localhost:8765/')+'?lang=pt&language=en&platform=facebook&metric=count&from=2021&to=2024&entities=MC-ENT-005#explore'});
+await new Promise(resolve=>setTimeout(resolve,1100));
+assert(await evaluate('document.documentElement.lang')==='pt-PT','Shared URL did not restore interface language');
+assert(await evaluate('exState.language+"|"+exState.platform+"|"+exState.metric+"|"+exState.start+"|"+exState.end+"|"+exState.entities[0]')==='en|facebook|count|2021|2024|MC-ENT-005','Shared URL did not restore filters');
 console.log('Passed: visible annual trends and controls, single section titles, trilingual labels, explorer, areas, word-or-term analysis, downloads, mobile width');
 socket.close();
