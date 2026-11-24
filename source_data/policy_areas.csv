@@ -1,0 +1,16 @@
+﻿policy_area_id,entity_area,entity_area_en,entity_area_pt,area_category_type,source
+MC-AREA-01,01_行政長官轄下部門與行政會,01_Departments under the Chief Executive and Executive Council,01_Departamentos sob a tutela do Chefe do Executivo e Conselho Executivo,Chief Executive or policy-secretary area,Entity Area Mapping.csv
+MC-AREA-02,02_行政法務司,02_Secretariat for Administration and Justice,02_Secretaria para a Administração e Justiça,Chief Executive or policy-secretary area,Entity Area Mapping.csv
+MC-AREA-03,03_經濟財政司,03_Secretariat for Economy and Finance,03_Secretaria para a Economia e Finanças,Chief Executive or policy-secretary area,Entity Area Mapping.csv
+MC-AREA-04,04_保安司,04_Secretariat for Security,04_Secretaria para a Segurança,Chief Executive or policy-secretary area,Entity Area Mapping.csv
+MC-AREA-05,05_社會文化司,05_Secretariat for Social Affairs and Culture,05_Secretaria para os Assuntos Sociais e Cultura,Chief Executive or policy-secretary area,Entity Area Mapping.csv
+MC-AREA-06,06_運輸工務司,06_Secretariat for Transport and Public Works,06_Secretaria para os Transportes e Obras Públicas,Chief Executive or policy-secretary area,Entity Area Mapping.csv
+MC-AREA-07,07_廉政公署,07_Commission Against Corruption,07_Comissariado contra a Corrupção,other institutional domain,Entity Area Mapping.csv
+MC-AREA-08,08_審計署,08_Commission of Audit,08_Comissariado da Auditoria,other institutional domain,Entity Area Mapping.csv
+MC-AREA-09,09_立法會,09_Legislative Assembly,09_Assembleia Legislativa,other institutional domain,Entity Area Mapping.csv
+MC-AREA-10,10_功能組織,10_Functional Bodies,10_Organismos Funcionais,other institutional domain,Entity Area Mapping.csv
+MC-AREA-11,11_司法機關,11_Judicial Organs,11_Órgãos Judiciais,other institutional domain,Entity Area Mapping.csv
+MC-AREA-12,12_公共事業機構,12_Public Utility Entities,12_Entidades de Utilidade Pública,other institutional domain,Entity Area Mapping.csv
+MC-AREA-13,13_不歸類,13_Unclassified,13_Não Classificado,other institutional domain,Entity Area Mapping.csv
+MC-AREA-14,14_中央政府駐澳門機構,14_Central Government institutions in Macao,14_Instituições do Governo Central em Macau,other institutional domain,"Researcher-confirmed grouping, 2026-08-10; EN/PT are working translations"
+MC-AREA-15,15_橫琴粵澳深度合作區機構,15_Institutions of the Guangdong–Macao In-Depth Cooperation Zone in Hengqin,15_Instituições da Zona de Cooperação Aprofundada entre Guangdong e Macau em Hengqin,other institutional domain,"Researcher-confirmed grouping, 2026-08-10; EN/PT are working translations"

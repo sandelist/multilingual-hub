@@ -1,0 +1,17 @@
+﻿platform,year,pattern_order,language_pattern,pattern_label,numerator_n,denominator_n,record_n,percentage,small_denominator_flag,coverage_status
+Press releases,2018–2025 pooled,1,01_zh,Chinese only,19944,62301,62301,32.01232724996388,False,observed
+Press releases,2018–2025 pooled,2,02_en,English only,0,62301,62301,0.0,False,observed
+Press releases,2018–2025 pooled,3,03_pt,Portuguese only,0,62301,62301,0.0,False,observed
+Press releases,2018–2025 pooled,4,04_zh+en,Chinese + English,241,62301,62301,0.3868316720437874,False,observed
+Press releases,2018–2025 pooled,5,05_zh+pt,Chinese + Portuguese,26638,62301,62301,42.75693809088136,False,observed
+Press releases,2018–2025 pooled,6,06_en+pt,English + Portuguese,0,62301,62301,0.0,False,observed
+Press releases,2018–2025 pooled,7,07_zh+en+pt,Chinese + Portuguese + English,15478,62301,62301,24.84390298711096,False,observed
+Press releases,2018–2025 pooled,8,blank,"None of Chinese, Portuguese or English",0,62301,62301,0.0,False,observed
+Facebook posts,2018–2025 pooled,1,01_zh,Chinese only,101833,110728,110728,91.96680153168124,False,observed
+Facebook posts,2018–2025 pooled,2,02_en,English only,1687,110728,110728,1.5235532114731594,False,observed
+Facebook posts,2018–2025 pooled,3,03_pt,Portuguese only,2043,110728,110728,1.8450617729932808,False,observed
+Facebook posts,2018–2025 pooled,4,04_zh+en,Chinese + English,4005,110728,110728,3.6169713171013655,False,observed
+Facebook posts,2018–2025 pooled,5,05_zh+pt,Chinese + Portuguese,713,110728,110728,0.643920236977097,False,observed
+Facebook posts,2018–2025 pooled,6,06_en+pt,English + Portuguese,15,110728,110728,0.0135467090528141,False,observed
+Facebook posts,2018–2025 pooled,7,07_zh+en+pt,Chinese + Portuguese + English,161,110728,110728,0.145401343833538,False,observed
+Facebook posts,2018–2025 pooled,8,blank,"None of Chinese, Portuguese or English",271,110728,110728,0.2447438768875081,False,observed

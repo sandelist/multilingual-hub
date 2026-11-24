@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17324c">
+  <meta name="description" content="Explore language visibility in Macao public-sector press releases and Facebook posts, 2018–2025. Interactive findings in Chinese, English and Portuguese.">
+  <title>澳門公共機構傳訊中的語言能見度與受眾設計 · 2018–2025</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to findings</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#top" class="brand"><span data-i18n="brand">澳門公共機構傳訊中的語言能見度與受眾設計 · 2018–2025</span></a>
+      <nav aria-label="Sections" data-i18n-aria="ariaSections" class="desktop-nav"><a href="#mix" data-i18n="navMix">Language mix</a><a href="#explore" data-i18n="navExplore">Explore</a><a href="#areas" data-i18n="navAreas">Policy areas</a><a href="#topics" data-i18n="navTopics">Words or terms</a><a href="#method" data-i18n="navMethod">Methods & data</a></nav>
+      <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage"><button type="button" data-lang="zh" lang="zh-Hant">中</button><button type="button" data-lang="en" lang="en-GB">EN</button><button type="button" data-lang="pt" lang="pt-PT">PT</button></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top"><div class="shell hero-inner"><div class="hero-copy"><h1 data-i18n="heroTitle">澳門公共傳訊的雙重語言景觀：新聞稿與Facebook貼文（2018–2025）</h1><div class="hero-actions"><a class="primary-link" href="#mix" data-i18n="explore">探索結果</a><a class="secondary-link" href="#method" data-i18n="readMethod">研究方法</a></div></div><div class="hero-numbers"><div class="hero-num"><strong id="hero-pt-press">67.6%</strong><span data-i18n="heroPtPress">新聞稿 · 葡文版本</span></div><div class="hero-num"><strong id="hero-en-press">25.2%</strong><span data-i18n="heroEnPress">新聞稿 · 英文版本</span></div><div class="hero-num"><strong id="hero-pt-facebook">2.6%</strong><span data-i18n="heroPtFacebook">Facebook貼文 · 實質葡文</span></div><div class="hero-num"><strong id="hero-en-facebook">5.3%</strong><span data-i18n="heroEnFacebook">Facebook貼文 · 實質英文</span></div></div></div></section>
+    <section class="section shell" id="mix"><div class="section-heading"><div><h2 data-i18n="mixTitle">新聞稿與Facebook貼文的語言使用有何差異？（2018–2025）</h2></div></div><div class="card"><div id="overall-chart" class="overall-chart" aria-live="polite"></div><div id="pattern-legend" class="pattern-legend"></div></div></section>
+    <section class="section shell" id="time"><div class="section-heading"><h2 data-i18n="timeTitle">新聞稿與Facebook貼文的語言組合如何逐年變化？</h2><div class="segmented" id="platform-switch" role="group" aria-label="平台" data-i18n-aria="ariaPlatform"><button type="button" data-platform="press" data-i18n="press">新聞稿</button><button type="button" data-platform="facebook" data-i18n="facebook">Facebook貼文</button></div></div><div class="card annual-card"><div id="annual-chart" class="annual-chart" aria-live="polite"></div><div class="annual-detail" id="annual-detail" aria-live="polite"></div></div></section>
+    <section class="section section-tint" id="explore"><div class="shell"><div class="section-heading"><h2 data-explore-i18n="title">不同機構的語言使用如何隨年份變化？</h2></div><div class="card explorer-card">
+      <div class="explorer-controls">
+        <div class="explorer-control"><span class="control-label" data-explore-i18n="language">語言</span><div class="explorer-segments" id="explore-languages" role="group" aria-label="Language"></div></div>
+        <div class="explorer-control"><span class="control-label" data-explore-i18n="platform">平台</span><div class="explorer-segments" id="explore-platforms" role="group" aria-label="Platform"></div></div>
+        <label class="explorer-control explorer-select"><span class="control-label" data-explore-i18n="area">政策範疇</span><select id="explore-area"></select></label>
+        <label class="explorer-control explorer-select"><span class="control-label" data-explore-i18n="years">年份</span><span class="year-selects"><select id="explore-start" aria-label="First year"></select><span aria-hidden="true">–</span><select id="explore-end" aria-label="Last year"></select></span></label>
+        <button type="button" class="explore-reset" id="explore-reset" data-explore-i18n="reset">重設</button>
+      </div>
+      <div class="explorer-entity-picker" id="compare"><label for="explore-search" class="control-label" data-explore-i18n="compare">比較機構（最多四個；不選則顯示整體或範疇趨勢）</label><input id="explore-search" type="search" autocomplete="off"><div id="explore-suggestions" class="explore-suggestions" hidden></div></div>
+      <div id="explore-selected" class="explore-selected" aria-live="polite"></div>
+      <div class="explorer-result-head"><div id="explore-scope"></div></div>
+      <div id="explore-chart" class="explore-chart" aria-live="polite"></div>
+      <details class="explore-data-details"><summary data-explore-i18n="showData">各年數字與樣本量</summary><div id="explore-table"></div></details>
+      <div id="explore-profiles" class="explore-profiles"></div>
+      <div class="explorer-download"><button type="button" id="explore-download" data-explore-i18n="download">下載目前數據 · CSV</button><a href="data/entity_year_patterns.csv" download data-explore-i18n="downloadAll">下載機構彙總數據 · CSV</a></div>
+    </div></div></section>
+    <section class="section shell" id="areas"><div class="section-heading"><h2 data-i18n="areaTitle">政策範疇與機構的語言差異</h2><div class="segmented" id="area-language-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage"><button type="button" data-area-language="pt" data-i18n="portuguese">葡文</button><button type="button" data-area-language="en" data-i18n="english">英文</button></div></div><div class="card"><div class="area-key"><span><i class="key-press"></i><span data-i18n="press">新聞稿</span></span><span><i class="key-facebook"></i><span data-i18n="facebook">Facebook貼文</span></span></div><div id="area-chart" class="area-chart"></div></div><div class="card area-detail-card" id="area-detail" hidden></div><div class="card entity-card"><div><h3 id="entity-title"></h3></div><div id="entity-chart"></div></div></section>
+    <section class="section section-tint" id="topics"><div class="shell"><div class="section-heading"><div><h2 id="word-title" data-i18n="wordTitlePress">中文內容出現哪些詞時，較可能有葡文或英文版本？</h2></div></div><div class="card"><div class="topic-controls" id="topic-controls" role="group" aria-label="詞語比較" data-i18n-aria="ariaTopics"></div><div class="topic-sort"><button type="button" data-topic-sort="difference" data-i18n="sortDifference">高於整體比例</button><button type="button" data-topic-sort="frequency" data-i18n="sortFrequency">符合項目最多</button></div><div id="topic-chart" aria-live="polite"></div></div></div></section>
+    <section class="section shell" id="method"><details class="method-details"><summary><strong data-i18n="methodTitle">如何解讀數據？</strong><span class="disclosure-icon" aria-hidden="true">＋</span></summary><div class="method-content"><div class="method-grid"><article class="method-card"><h3 data-i18n="methodPressTitle">新聞稿</h3><p data-i18n="methodPressBody">每篇消息計一次；按語言版本是否提供分類。</p></article><article class="method-card"><h3 data-i18n="methodFacebookTitle">Facebook貼文</h3><p data-i18n="methodFacebookBody">每篇合資格貼文計一次；只計實質文字。空白及純轉發不計。</p></article></div><div class="notes-list"><p data-i18n="mixNote"></p><p data-i18n="wordMethodNote"></p></div><div class="download-card"><div><h3 data-i18n="downloadTitle">下載圖表與數據</h3></div><div class="download-links" id="downloads"></div></div><ul class="source-list"><li data-i18n="sourceOne">來源：gov.mo新聞稿、官方Facebook帳號</li><li data-i18n="sourceTwo">新聞稿採集：macau-gov-news-scraper</li><li data-i18n="sourceThree">2018–2025年；不含公立大學</li></ul></div></details></section>
+  </main>
+  <script src="explorer.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

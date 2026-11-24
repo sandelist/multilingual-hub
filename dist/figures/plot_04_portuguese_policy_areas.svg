@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1440pt" height="810pt" viewBox="0 0 1440 810" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-22T11:52:33.718563</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 810 
+L 1440 810 
+L 1440 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 439.2 684.45 
+L 1022.4 684.45 
+L 1022.4 137.7 
+L 439.2 137.7 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 439.2 173.8125 
+L 439.2 142.0875 
+L 1022.4 142.0875 
+L 1022.4 173.8125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #eef2f5; stroke: #eef2f5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 439.2 241.3125 
+L 439.2 209.5875 
+L 1022.4 209.5875 
+L 1022.4 241.3125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 439.2 308.8125 
+L 439.2 277.0875 
+L 1022.4 277.0875 
+L 1022.4 308.8125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 439.2 376.3125 
+L 439.2 344.5875 
+L 1022.4 344.5875 
+L 1022.4 376.3125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 439.2 443.8125 
+L 439.2 412.0875 
+L 1022.4 412.0875 
+L 1022.4 443.8125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 439.2 511.3125 
+L 439.2 479.5875 
+L 1022.4 479.5875 
+L 1022.4 511.3125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 439.2 578.8125 
+L 439.2 547.0875 
+L 1022.4 547.0875 
+L 1022.4 578.8125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 439.2 646.3125 
+L 439.2 614.5875 
+L 1022.4 614.5875 
+L 1022.4 646.3125 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #fafbfc; stroke: #fafbfc; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 439.2 684.45 
+L 439.2 137.7 
+" clip-path="url(#p9ba24709a4)" style="fill: none; stroke: #dde4e9; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: middle" x="439.2" y="700.039375" transform="rotate(-0 439.2 700.039375)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 550.285714 684.45 
+L 550.285714 137.7 
+" clip-path="url(#p9ba24709a4)" style="fill: none; stroke: #dde4e9; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: middle" x="550.285714" y="700.039375" transform="rotate(-0 550.285714 700.039375)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 661.371429 684.45 
+L 661.371429 137.7 
+" clip-path="url(#p9ba24709a4)" style="fill: none; stroke: #dde4e9; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: middle" x="661.371429" y="700.039375" transform="rotate(-0 661.371429 700.039375)">40%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 772.457143 684.45 
+L 772.457143 137.7 
+" clip-path="url(#p9ba24709a4)" style="fill: none; stroke: #dde4e9; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: middle" x="772.457143" y="700.039375" transform="rotate(-0 772.457143 700.039375)">60%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 883.542857 684.45 
+L 883.542857 137.7 
+" clip-path="url(#p9ba24709a4)" style="fill: none; stroke: #dde4e9; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: middle" x="883.542857" y="700.039375" transform="rotate(-0 883.542857 700.039375)">80%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 994.628571 684.45 
+L 994.628571 137.7 
+" clip-path="url(#p9ba24709a4)" style="fill: none; stroke: #dde4e9; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: middle" x="994.628571" y="700.039375" transform="rotate(-0 994.628571 700.039375)">100%</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="fill: #586676; font: 12px 'Arial'; text-anchor: middle" x="730.8" y="722.16" transform="rotate(-0 730.8 722.16)">Share with Portuguese present</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_11">
+    <path d="M 439.2 159.80625 
+L 817.54496 159.80625 
+L 817.54496 147.31875 
+L 439.2 147.31875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 439.2 193.55625 
+L 838.652246 193.55625 
+L 838.652246 181.06875 
+L 439.2 181.06875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 439.2 227.30625 
+L 664.654336 227.30625 
+L 664.654336 214.81875 
+L 439.2 214.81875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 439.2 261.05625 
+L 922.422857 261.05625 
+L 922.422857 248.56875 
+L 439.2 248.56875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 439.2 294.80625 
+L 650.575511 294.80625 
+L 650.575511 282.31875 
+L 439.2 282.31875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 439.2 328.55625 
+L 847.262224 328.55625 
+L 847.262224 316.06875 
+L 439.2 316.06875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 439.2 362.30625 
+L 755.60201 362.30625 
+L 755.60201 349.81875 
+L 439.2 349.81875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 439.2 396.05625 
+L 835.934694 396.05625 
+L 835.934694 383.56875 
+L 439.2 383.56875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 439.2 429.80625 
+L 994.628571 429.80625 
+L 994.628571 417.31875 
+L 439.2 417.31875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 439.2 463.55625 
+L 980.01203 463.55625 
+L 980.01203 451.06875 
+L 439.2 451.06875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 439.2 497.30625 
+L 965.649689 497.30625 
+L 965.649689 484.81875 
+L 439.2 484.81875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 439.2 531.05625 
+L 983.4988 531.05625 
+L 983.4988 518.56875 
+L 439.2 518.56875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 439.2 564.80625 
+L 496.198129 564.80625 
+L 496.198129 552.31875 
+L 439.2 552.31875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 439.2 598.55625 
+L 979.88268 598.55625 
+L 979.88268 586.06875 
+L 439.2 586.06875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 439.2 632.30625 
+L 463.885714 632.30625 
+L 463.885714 619.81875 
+L 439.2 619.81875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 439.2 666.05625 
+L 457.117051 666.05625 
+L 457.117051 653.56875 
+L 439.2 653.56875 
+z
+" clip-path="url(#p9ba24709a4)" style="fill: #355f82"/>
+   </g>
+   <g id="text_8">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="825.32096" y="156.543516" transform="rotate(-0 825.32096 156.543516)">68.1%</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="846.428246" y="190.293516" transform="rotate(-0 846.428246 190.293516)">71.9%</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="672.430336" y="224.043516" transform="rotate(-0 672.430336 224.043516)">40.6%</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #ffffff; font: 700 11.5px 'Arial'; text-anchor: end" x="914.646857" y="257.793516" transform="rotate(-0 914.646857 257.793516)">87.0%</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="658.351511" y="291.543516" transform="rotate(-0 658.351511 291.543516)">38.1%</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="855.038224" y="325.293516" transform="rotate(-0 855.038224 325.293516)">73.5%</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="763.37801" y="359.043516" transform="rotate(-0 763.37801 359.043516)">57.0%</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="843.710694" y="392.793516" transform="rotate(-0 843.710694 392.793516)">71.4%</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #ffffff; font: 700 11.5px 'Arial'; text-anchor: end" x="986.852571" y="426.543516" transform="rotate(-0 986.852571 426.543516)">100.0%</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #ffffff; font: 700 11.5px 'Arial'; text-anchor: end" x="972.23603" y="460.293516" transform="rotate(-0 972.23603 460.293516)">97.4%</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #ffffff; font: 700 11.5px 'Arial'; text-anchor: end" x="957.873689" y="494.043516" transform="rotate(-0 957.873689 494.043516)">94.8%</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #ffffff; font: 700 11.5px 'Arial'; text-anchor: end" x="975.7228" y="527.793516" transform="rotate(-0 975.7228 527.793516)">98.0%</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="503.974129" y="561.543516" transform="rotate(-0 503.974129 561.543516)">10.3%</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #ffffff; font: 700 11.5px 'Arial'; text-anchor: end" x="972.10668" y="595.293516" transform="rotate(-0 972.10668 595.293516)">97.3%</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="471.661714" y="629.043516" transform="rotate(-0 471.661714 629.043516)">4.4%</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #355f82; font: 700 11.5px 'Arial'; text-anchor: start" x="464.893051" y="662.793516" transform="rotate(-0 464.893051 662.793516)">3.2%</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m320a74f60d" d="M -0 6.557439 
+L 6.557439 0 
+L 0 -6.557439 
+L -6.557439 -0 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+    </defs>
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="453.90736" y="165.375" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="465.57136" y="168.356016" transform="rotate(-0 465.57136 168.356016)">2.6%</text>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="466.005098" y="199.125" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="477.669098" y="202.106016" transform="rotate(-0 477.669098 202.106016)">4.8%</text>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="446.431858" y="232.875" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="458.095858" y="235.856016" transform="rotate(-0 458.095858 235.856016)">1.3%</text>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="467.347709" y="266.625" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_27">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="479.011709" y="269.606016" transform="rotate(-0 479.011709 269.606016)">5.1%</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="442.102871" y="300.375" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_28">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="453.766871" y="303.356016" transform="rotate(-0 453.766871 303.356016)">0.5%</text>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="448.83859" y="334.125" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="460.50259" y="337.106016" transform="rotate(-0 460.50259 337.106016)">1.7%</text>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="440.824739" y="367.875" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_30">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="452.488739" y="370.856016" transform="rotate(-0 452.488739 370.856016)">0.3%</text>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#p9ba24709a4)">
+     <use xlink:href="#m320a74f60d" x="439.622563" y="570.375" style="fill: #d57c1c; stroke: #ffffff; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="fill: #b46614; font: 700 11.5px 'Arial'; text-anchor: start" x="451.286563" y="573.356016" transform="rotate(-0 451.286563 573.356016)">0.1%</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_27">
+    <path d="M 1198.609087 415.559113 
+C 1210.676988 425.390166 1224.931674 432.180087 1240.169767 435.355672 
+C 1255.40786 438.531257 1271.188147 438.000558 1286.178459 433.808377 
+C 1301.168771 429.616196 1314.935068 421.883916 1326.315202 411.264295 
+C 1337.695337 400.644673 1346.359801 387.445197 1351.577142 372.780165 
+C 1356.794483 358.115132 1358.413634 342.409164 1356.297908 326.988154 
+C 1354.182182 311.567145 1348.392839 296.877605 1339.418612 284.159622 
+C 1330.444386 271.441639 1318.545124 261.063458 1304.725358 253.901203 
+C 1290.905592 246.738948 1275.565469 243 1260 243 
+L 1260 340.2 
+z
+" style="fill: #7657a6; stroke: #ffffff; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 1162.803571 341.03317 
+C 1162.926066 355.323227 1166.198505 369.411989 1172.387128 382.293048 
+C 1178.575752 395.174108 1187.529606 406.53327 1198.609087 415.559113 
+L 1260 340.2 
+z
+" style="fill: #4f988a; stroke: #ffffff; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 1167.019481 311.872222 
+C 1165.58209 316.590182 1164.505876 321.410709 1163.800166 326.292022 
+C 1163.094456 331.173335 1162.761295 336.101289 1162.803571 341.03317 
+L 1260 340.2 
+z
+" style="fill: #b85a78; stroke: #ffffff; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 1260.000014 243 
+C 1239.170661 242.999997 1218.882871 249.695394 1202.145101 262.093338 
+C 1185.407331 274.491281 1173.089947 291.947077 1167.019481 311.872222 
+L 1260 340.2 
+z
+" style="fill: #a8b0b8; stroke: #ffffff; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4"/>
+   <g id="text_32">
+    <text style="fill: #ffffff; font: 700 12px 'Arial'; text-anchor: middle" x="1322.272456" y="365.465137" transform="rotate(-0 1322.272456 365.465137)">60.9%</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #ffffff; font: 700 12px 'Arial'; text-anchor: middle" x="1200.423247" y="371.933898" transform="rotate(-0 1200.423247 371.933898)">14.0%</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #ffffff; font: 700 12px 'Arial'; text-anchor: middle" x="1220.658669" y="290.198095" transform="rotate(-0 1220.658669 290.198095)">20.3%</text>
+   </g>
+  </g>
+  <g id="patch_31">
+   <path d="M 1137.6 520.83 
+L 1159.2 520.83 
+L 1159.2 507.87 
+L 1137.6 507.87 
+z
+" style="fill: #7657a6"/>
+  </g>
+  <g id="patch_32">
+   <path d="M 1137.6 565.38 
+L 1159.2 565.38 
+L 1159.2 552.42 
+L 1137.6 552.42 
+z
+" style="fill: #4f988a"/>
+  </g>
+  <g id="patch_33">
+   <path d="M 1137.6 609.93 
+L 1159.2 609.93 
+L 1159.2 596.97 
+L 1137.6 596.97 
+z
+" style="fill: #b85a78"/>
+  </g>
+  <g id="patch_34">
+   <path d="M 1137.6 654.48 
+L 1159.2 654.48 
+L 1159.2 641.52 
+L 1137.6 641.52 
+z
+" style="fill: #a8b0b8"/>
+  </g>
+  <g id="line2d_13">
+   <path d="M 1080 672.3 
+L 1080 129.6 
+" style="fill: none; stroke: #dde4e9; stroke-width: 1.5; stroke-linecap: square"/>
+  </g>
+  <g id="text_35">
+   <text style="fill: #24313d; font: 700 26px 'Arial'; text-anchor: start" x="74.88" y="40.5" transform="rotate(-0 74.88 40.5)">Portuguese presence by policy area, 2018–2025</text>
+  </g>
+  <g id="text_36">
+   <text style="fill: #355f82; font: 700 14px 'Arial'; text-anchor: start" x="74.88" y="74.52" transform="rotate(-0 74.88 74.52)">Blue bar: press release with a language version</text>
+  </g>
+  <g id="text_37">
+   <text style="fill: #b46614; font: 700 14px 'Arial'; text-anchor: start" x="532.8" y="74.52" transform="rotate(-0 532.8 74.52)">Orange diamond: Facebook post containing the language</text>
+  </g>
+  <g id="text_38">
+   <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: start" x="74.88" y="101.25" transform="rotate(-0 74.88 101.25)">Both marks use the same 0–100% scale within each policy area.</text>
+  </g>
+  <g id="text_39">
+   <text style="fill: #24313d; font: 700 12.3px 'Arial'; text-anchor: end" x="420.48" y="161.138391" transform="rotate(-0 420.48 161.138391)">Overall</text>
+  </g>
+  <g id="text_40">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="194.954695" transform="rotate(-0 420.48 194.954695)">Chief Executive departments</text>
+  </g>
+  <g id="text_41">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="228.629742" transform="rotate(-0 420.48 228.629742)">Administration and Justice</text>
+  </g>
+  <g id="text_42">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="262.307672" transform="rotate(-0 420.48 262.307672)">Economy and Finance</text>
+  </g>
+  <g id="text_43">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="296.132625" transform="rotate(-0 420.48 296.132625)">Security</text>
+  </g>
+  <g id="text_44">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="329.879742" transform="rotate(-0 420.48 329.879742)">Social Affairs and Culture</text>
+  </g>
+  <g id="text_45">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="363.629742" transform="rotate(-0 420.48 363.629742)">Transport and Public Works</text>
+  </g>
+  <g id="text_46">
+   <text style="fill: #24313d; font: 11.6px 'Arial'; text-anchor: end" x="420.48" y="397.2015" transform="rotate(-0 420.48 397.2015)">Commission Against Corruption</text>
+  </g>
+  <g id="text_47">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="431.129742" transform="rotate(-0 420.48 431.129742)">Commission of Audit †</text>
+  </g>
+  <g id="text_48">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="464.807672" transform="rotate(-0 420.48 464.807672)">Legislative Assembly</text>
+  </g>
+  <g id="text_49">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="498.629742" transform="rotate(-0 420.48 498.629742)">Functional Bodies</text>
+  </g>
+  <g id="text_50">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="532.386469" transform="rotate(-0 420.48 532.386469)">Judicial Organs</text>
+  </g>
+  <g id="text_51">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="566.057672" transform="rotate(-0 420.48 566.057672)">Public Utility Entities</text>
+  </g>
+  <g id="text_52">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="599.879742" transform="rotate(-0 420.48 599.879742)">Unclassified</text>
+  </g>
+  <g id="text_53">
+   <text style="fill: #24313d; font: 11.6px 'Arial'; text-anchor: end" x="420.48" y="633.448781" transform="rotate(-0 420.48 633.448781)">Central Government in Macao †</text>
+  </g>
+  <g id="text_54">
+   <text style="fill: #24313d; font: 12.3px 'Arial'; text-anchor: end" x="420.48" y="667.382625" transform="rotate(-0 420.48 667.382625)">Hengqin Cooperation Zone †</text>
+  </g>
+  <g id="text_55">
+   <text style="fill: #24313d; font: 700 15px 'Arial'; text-anchor: start" x="1130.4" y="153.9" transform="rotate(-0 1130.4 153.9)">Facebook Portuguese posts by entity</text>
+  </g>
+  <g id="text_56">
+   <text style="fill: #66727e; font: 12px 'Arial'; text-anchor: start" x="1130.4" y="182.25" transform="rotate(-0 1130.4 182.25)">Pie shares of 2,932 posts containing Portuguese</text>
+  </g>
+  <g id="text_57">
+   <text style="fill: #24313d; font: 10.7px 'Arial'" transform="translate(1170.72 512.223375)">Government Information</text>
+   <text style="fill: #24313d; font: 10.7px 'Arial'" transform="translate(1170.72 522.008859)">Bureau</text>
+  </g>
+  <g id="text_58">
+   <text style="fill: #24313d; font: 11px 'Arial'; text-anchor: end" x="1396.8" y="517.193672" transform="rotate(-0 1396.8 517.193672)">60.9%</text>
+  </g>
+  <g id="text_59">
+   <text style="fill: #24313d; font: 10.7px 'Arial'; text-anchor: start" x="1170.72" y="561.603422" transform="rotate(-0 1170.72 561.603422)">Monetary Authority</text>
+  </g>
+  <g id="text_60">
+   <text style="fill: #24313d; font: 11px 'Arial'; text-anchor: end" x="1396.8" y="561.743672" transform="rotate(-0 1396.8 561.743672)">14.0%</text>
+  </g>
+  <g id="text_61">
+   <text style="fill: #24313d; font: 10.7px 'Arial'" transform="translate(1170.72 601.323375)">Commerce and Investment</text>
+   <text style="fill: #24313d; font: 10.7px 'Arial'" transform="translate(1170.72 611.108859)">Promotion Institute</text>
+  </g>
+  <g id="text_62">
+   <text style="fill: #24313d; font: 11px 'Arial'; text-anchor: end" x="1396.8" y="606.293672" transform="rotate(-0 1396.8 606.293672)">4.8%</text>
+  </g>
+  <g id="text_63">
+   <text style="fill: #24313d; font: 10.7px 'Arial'; text-anchor: start" x="1170.72" y="650.766117" transform="rotate(-0 1170.72 650.766117)">All other entities</text>
+  </g>
+  <g id="text_64">
+   <text style="fill: #24313d; font: 11px 'Arial'; text-anchor: end" x="1396.8" y="650.843672" transform="rotate(-0 1396.8 650.843672)">20.3%</text>
+  </g>
+  <g id="text_65">
+   <text style="fill: #355f82; font: 700 13px 'Arial'; text-anchor: start" x="1130.4" y="688.5" transform="rotate(-0 1130.4 688.5)">Top three entities: 79.7%</text>
+  </g>
+  <g id="text_66">
+   <text style="fill: #66727e; font: 10.5px 'Arial'; text-anchor: start" x="74.88" y="749.25" transform="rotate(-0 74.88 749.25)">A missing orange diamond means no eligible Facebook observations. † Fewer than 100 press releases.</text>
+  </g>
+  <g id="text_67">
+   <text style="fill: #66727e; font: 10.5px 'Arial'; text-anchor: start" x="74.88" y="771.12" transform="rotate(-0 74.88 771.12)">Overall press releases use the mapped, non-joint area-comparison sample; universities excluded.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9ba24709a4">
+   <rect x="439.2" y="137.7" width="583.2" height="546.75"/>
+  </clipPath>
+ </defs>
+</svg>

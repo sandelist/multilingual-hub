@@ -1,0 +1,44 @@
+name: Publish website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static website
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -s dist/styles.css
+          test -s dist/data/dashboard.json
+          node --check dist/app.js
+          node --check dist/explorer.js
+          python3 -m json.tool dist/data/dashboard.json >/dev/null
+          for number in 01 02 03 04 05 06; do
+            find dist/figures -maxdepth 1 -name "plot_${number}_*.png" -print -quit | grep -q .
+            find dist/figures -maxdepth 1 -name "plot_${number}_*.svg" -print -quit | grep -q .
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

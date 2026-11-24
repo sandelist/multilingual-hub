@@ -1,0 +1,17 @@
+﻿area_order,policy_area_id,policy_area,press_present_n,press_denominator_n,press_pct,facebook_present_n,facebook_denominator_n,facebook_pct,facebook_coverage,press_n_below_100
+0,OVERALL,Overall,15638,60648,25.784856879039705,5868.0,110728.0,5.299472581460877,observed,False
+1,MC-AREA-01,Chief Executive departments,7007,19913,35.18806809621855,1257.0,38769.0,3.242281204054786,observed,False
+2,MC-AREA-02,Administration and Justice,621,3959,15.685779237181109,4.0,5069.0,0.0789110278161373,observed,False
+3,MC-AREA-03,Economy and Finance,3669,9600,38.21875,2050.0,11366.0,18.03624846032025,observed,False
+4,MC-AREA-04,Security,299,4157,7.192687033918691,111.0,29466.0,0.3767053553247811,observed,False
+5,MC-AREA-05,Social Affairs and Culture,2372,13169,18.011997873794517,2153.0,14464.0,14.885232300884956,observed,False
+6,MC-AREA-06,Transport and Public Works,1356,7164,18.927973199329983,7.0,2393.0,0.2925198495612202,observed,False
+7,MC-AREA-07,Commission Against Corruption,116,224,51.785714285714285,,,,no_eligible_observations_in_corpus,False
+8,MC-AREA-08,Commission of Audit,0,80,0.0,,,,no_eligible_observations_in_corpus,True
+9,MC-AREA-09,Legislative Assembly,0,114,0.0,,,,no_eligible_observations_in_corpus,False
+10,MC-AREA-10,Functional Bodies,5,115,4.3478260869565215,,,,no_eligible_observations_in_corpus,False
+11,MC-AREA-11,Judicial Organs,1,1048,0.0954198473282442,,,,no_eligible_observations_in_corpus,False
+12,MC-AREA-12,Public Utility Entities,119,916,12.991266375545852,286.0,9201.0,3.108357787197044,observed,False
+13,MC-AREA-13,Unclassified,72,113,63.71681415929204,,,,no_eligible_observations_in_corpus,False
+14,MC-AREA-14,Central Government in Macao,1,45,2.2222222222222223,,,,no_eligible_observations_in_corpus,True
+15,MC-AREA-15,Hengqin Cooperation Zone,0,31,0.0,,,,no_eligible_observations_in_corpus,True
