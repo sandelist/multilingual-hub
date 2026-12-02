@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Macao as a Multilingual Hub — Presentation Script &amp; Q&amp;A</title>
+<style>
+
+:root {
+  color-scheme: dark;
+  --reading-size: 24px;
+  --bar-height: 64px;
+  --muted: #c1c1c1;
+  --rule: #393939;
+  --accent: #e9e9e9;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-padding-top: calc(var(--bar-height) + 14px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; overflow-wrap: break-word; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.toolbar {
+  position: sticky; top: 0; z-index: 10;
+  background: #101010;
+  border-bottom: 1px solid var(--rule);
+  padding: 7px max(8px, env(safe-area-inset-right)) 7px max(8px, env(safe-area-inset-left));
+}
+.toolbar-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 4px; flex-wrap: wrap; max-width: 900px; margin: auto;
+}
+.quick-links, .size-controls { display: flex; align-items: center; gap: 3px; }
+.quick-links a, .size-controls button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; text-decoration: none; font-size: 15px; font-weight: bold;
+  border-radius: 7px; white-space: nowrap;
+}
+.quick-links a { padding: 0 9px; }
+.size-controls button {
+  min-width: 44px; border: 1px solid #555; background: #1a1a1a;
+  cursor: pointer; padding: 0 6px;
+}
+.size-controls button:disabled { opacity: .38; cursor: default; }
+#size-value { font-size: 13px; font-variant-numeric: tabular-nums; min-width: 35px; color: var(--muted); text-align: center; }
+.quick-links a:active, .size-controls button:active { background: #353535; }
+a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+main { max-width: 800px; margin: auto; padding: 26px max(20px, env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+h1 { font-size: clamp(27px, 6vw, 38px); line-height: 1.2; margin: 0 0 10px; }
+.authors { color: var(--muted); font-size: 17px; margin: 0 0 30px; }
+.index-title { font-size: 23px; margin: 0 0 14px; }
+.index-grid { display: grid; gap: 24px; }
+.index-group h3 { margin: 0 0 8px; font-size: 19px; }
+.index-list { list-style: none; padding: 0; margin: 0; }
+.index-list li { border-bottom: 1px solid #292929; }
+.index-list a {
+  display: grid; grid-template-columns: 2.55em minmax(0, 1fr); gap: 8px;
+  align-items: start; min-height: 44px; padding: 11px 0;
+  text-decoration: none; line-height: 1.38;
+  font-size: clamp(16px, calc(var(--reading-size) * .76), 26px);
+}
+.index-list a:hover { text-decoration: underline; }
+.index-number { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: bold; }
+.index-list .index-text { color: #f2f2f2; }
+.reading-group { margin-top: 54px; }
+.group-title { font-size: 19px; color: var(--muted); margin: 0 0 24px; text-transform: uppercase; letter-spacing: .08em; }
+.reading-section { padding: 24px 0 30px; border-top: 1px solid var(--rule); }
+.reading-section h3 { font-size: calc(var(--reading-size) * 1.18); line-height: 1.26; margin: 0 0 1em; font-weight: 700; }
+.reading-section .subtitle { font-size: calc(var(--reading-size) * .95); color: var(--muted); font-weight: bold; line-height: 1.35; margin: -0.5em 0 1.2em; }
+.reading-section p { font-size: var(--reading-size); line-height: 1.48; margin: 0 0 .9em; }
+.reading-section p:last-child { margin-bottom: 0; }
+.speaker { font-weight: 700; }
+@media (min-width: 720px) {
+  main { padding-left: 36px; padding-right: 36px; }
+  .index-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+}
+@media (max-width: 350px) {
+  .quick-links a { padding: 0 6px; font-size: 14px; }
+  .size-controls, .quick-links { gap: 2px; }
+  main { padding-left: 16px; padding-right: 16px; }
+}
+@media print {
+  :root { color-scheme: light; color: #000; background: #fff; }
+  body { background: #fff; }
+  .toolbar { display: none; }
+  .reading-section { break-inside: avoid-page; }
+  .index-number, .index-list .index-text, .group-title, .authors, .reading-section .subtitle { color: #333; }
+}
+
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <nav class="quick-links" aria-label="Quick navigation">
+      <a href="#index">Index</a>
+      <a href="#script">Script</a>
+      <a href="#qa-index">Q&amp;A</a>
+    </nav>
+    <div class="size-controls" role="group" aria-label="Text size">
+      <button type="button" id="smaller" aria-label="Decrease text size">A−</button>
+      <output id="size-value" aria-live="polite">24px</output>
+      <button type="button" id="larger" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+</header>
+<main>
+  <header id="index">
+    <h1>Macao as a Multilingual Hub</h1>
+    <p class="authors">Bess Che &amp; Davis Ip</p>
+  </header>
+  <nav aria-labelledby="contents-heading">
+    <h2 class="index-title" id="contents-heading">Contents</h2>
+    <div class="index-grid">
+      <section class="index-group" id="script-index" aria-labelledby="script-index-heading">
+        <h3 id="script-index-heading">Presentation script</h3>
+        <ul class="index-list">
+<li><a href="#slide-1"><span class="index-number">01</span><span class="index-text">Macao as a Multilingual Hub</span></a></li>
+<li><a href="#slide-4"><span class="index-number">04</span><span class="index-text">Background</span></a></li>
+<li><a href="#slide-5"><span class="index-number">05</span><span class="index-text">Conceptual Framework</span></a></li>
+<li><a href="#slide-7"><span class="index-number">07</span><span class="index-text">Research Questions</span></a></li>
+<li><a href="#slide-9"><span class="index-number">09</span><span class="index-text">Data (2018–2025)</span></a></li>
+<li><a href="#slide-11"><span class="index-number">11</span><span class="index-text">Platform: Press releases are substantially more multilingual than Facebook posts</span></a></li>
+<li><a href="#slide-12"><span class="index-number">12</span><span class="index-text">Time: The 2020 decline and later recovery in multilingual press releases</span></a></li>
+<li><a href="#slide-13"><span class="index-number">13</span><span class="index-text">Time: Increased language visibility through separate Facebook accounts</span></a></li>
+<li><a href="#slide-14"><span class="index-number">14</span><span class="index-text">Institutions: Concentration of Portuguese in formal institutional communication</span></a></li>
+<li><a href="#slide-15"><span class="index-number">15</span><span class="index-text">Institutions: Concentration of English Facebook posts in a few agencies</span></a></li>
+<li><a href="#slide-16"><span class="index-number">16</span><span class="index-text">Topic: Communication topics are associated with language choice</span></a></li>
+<li><a href="#slide-18"><span class="index-number">18</span><span class="index-text">Selective multilingualism: Beyond official language status</span></a></li>
+<li><a href="#slide-19"><span class="index-number">19</span><span class="index-text">Language availability as a cross-platform communication issue</span></a></li>
+<li><a href="#slide-20"><span class="index-number">20</span><span class="index-text">Domains and audience orientations</span></a></li>
+<li><a href="#slide-21"><span class="index-number">21</span><span class="index-text">Changing extent and organisation of multilingual provision</span></a></li>
+<li><a href="#slide-22"><span class="index-number">22</span><span class="index-text">A multilingual hub: International connectivity and access to public information</span></a></li>
+</ul>
+      </section>
+      <section class="index-group" id="qa-index" aria-labelledby="qa-index-heading">
+        <h3 id="qa-index-heading">Q&amp;A</h3>
+        <ul class="index-list">
+<li><a href="#q-1"><span class="index-number">Q1</span><span class="index-text">How large were the datasets?</span></a></li>
+<li><a href="#q-2"><span class="index-number">Q2</span><span class="index-text">Why do we say ‘public entities’ rather than ‘government departments’?</span></a></li>
+<li><a href="#q-3"><span class="index-number">Q3</span><span class="index-text">How did we collect the data?</span></a></li>
+<li><a href="#q-4"><span class="index-number">Q4</span><span class="index-text">What did we do after collecting the data?</span></a></li>
+<li><a href="#q-5"><span class="index-number">Q5</span><span class="index-text">Why focus on Facebook?</span></a></li>
+<li><a href="#q-6"><span class="index-number">Q6</span><span class="index-text">How did we identify the languages?</span></a></li>
+<li><a href="#q-7"><span class="index-number">Q7</span><span class="index-text">What happened when departments changed their names or merged?</span></a></li>
+<li><a href="#q-8"><span class="index-number">Q8</span><span class="index-text">Did the topic affect language availability?</span></a></li>
+<li><a href="#q-9"><span class="index-number">Q9</span><span class="index-text">Why was Portuguese relatively uncommon in Administration and Justice?</span></a></li>
+<li><a href="#q-10"><span class="index-number">Q10</span><span class="index-text">Why were Facebook posts much less multilingual than press releases?</span></a></li>
+<li><a href="#q-11"><span class="index-number">Q11</span><span class="index-text">Why exclude the three public universities?</span></a></li>
+<li><a href="#q-12"><span class="index-number">Q12</span><span class="index-text">Could AI translation explain changes after 2022?</span></a></li>
+<li><a href="#q-13"><span class="index-number">Q13</span><span class="index-text">Why study digital communication rather than signs or printed materials?</span></a></li>
+<li><a href="#q-14"><span class="index-number">Q14</span><span class="index-text">Could civil servants’ language skills matter?</span></a></li>
+<li><a href="#q-15"><span class="index-number">Q15</span><span class="index-text">Could residents’ language use or education matter?</span></a></li>
+<li><a href="#q-16"><span class="index-number">Q16</span><span class="index-text">Do other social-media platforms show the same pattern?</span></a></li>
+<li><a href="#q-17"><span class="index-number">Q17</span><span class="index-text">What is the most important contribution of this study, and what might it mean for Macao’s future communication?</span></a></li>
+</ul>
+      </section>
+    </div>
+  </nav>
+  <section class="reading-group" id="script" aria-labelledby="script-heading">
+    <h2 class="group-title" id="script-heading">Presentation script</h2>
+<article class="reading-section" id="slide-1" aria-labelledby="slide-1-heading">
+<h3 id="slide-1-heading">Slide 1 — Macao as a Multilingual Hub</h3>
+<p class="speaker">Bess:</p>
+<p>Hello, everyone.</p>
+<p>My name is Bess Che, and this is my colleague, Davis Ip.</p>
+<p>We are both language professionals, each with over ten years of professional experience.</p>
+<p>The study we are presenting today grew out of our observations of multilingual communication in Macao.</p>
+<p>I come from a background in translation and institutional communication, and I am currently pursuing a PhD in Communication.</p>
+<p>My professional experience has led to a particular interest in how different languages are used in public communication in Macao.</p>
+<p><strong>Davis:</strong> Hello, I’m Davis, a former journalist now working in corporate communications in Macao.</p>
+<p>My background is in social science and data science, and I’m also an invited researcher at the International Institute of Macau.</p>
+<p>Our study asks a simple question: do public institutions in Macao use Chinese, Portuguese and English in the same way in press releases and on Facebook?</p>
+<p>Using data from 2018 to 2025, we examine how language choices vary across institutions and what these choices may suggest about the audiences they aim to reach.</p>
+</article>
+<article class="reading-section" id="slide-4" aria-labelledby="slide-4-heading">
+<h3 id="slide-4-heading">Slide 4 — Background</h3>
+<p>First, let’s look at Macao’s linguistic landscape.</p>
+<p>Chinese and Portuguese are both official languages, while English is widely used in education, tourism, hospitality and gaming.</p>
+<p>However, even within the same public institution, language availability can vary considerably across communication channels.</p>
+<p>One example is the noticeable difference in language availability between formal press releases and Facebook posts.</p>
+<p>This observation led us to a broader question: How does official multilingualism translate into actual public communication practices?</p>
+<p>This question is the starting point of our research.</p>
+</article>
+<article class="reading-section" id="slide-5" aria-labelledby="slide-5-heading">
+<h3 id="slide-5-heading">Slide 5 — Conceptual Framework</h3>
+<p>Our conceptual framework centres on language availability in multilingual public communication in Macao.</p>
+<p>Language policy provides the institutional context.</p>
+<p>It allows us to distinguish between formal language status and actual language practices.</p>
+<p>Drawing on existing research, we examine language availability across four dimensions: platforms, time, institutions, and topics of the content.</p>
+<p>These dimensions help us understand how multilingual information is distributed and organised.</p>
+<p>We then interpret our findings from two perspectives: what the observed patterns suggest about potential communicative priorities, and what implications they may have for public information access.</p>
+<p>Ultimately, this framework allows us to reflect on Macao’s character as a multilingual hub in terms of both international connectivity and public information access.</p>
+</article>
+<article class="reading-section" id="slide-7" aria-labelledby="slide-7-heading">
+<h3 id="slide-7-heading">Slide 7 — Research Questions</h3>
+<p>Our study addresses three main questions.</p>
+<p>First, how has the availability of Chinese, Portuguese and English in Macao’s public-sector communication changed over the eight years?</p>
+<p>Second, how does language availability vary across communication platforms, public institutions, and communication purposes?</p>
+<p>And finally, what do these patterns tell us about how multilingual communication is organised in Macao and which audiences institutions may aim to reach?</p>
+</article>
+<article class="reading-section" id="slide-9" aria-labelledby="slide-9-heading">
+<h3 id="slide-9-heading">Slide 9 — Data (2018–2025)</h3>
+<p>So, let’s look at our data and how we collected it.</p>
+<p>Our data covers eight years, from 2018 to 2025.</p>
+<p>We collected around 60,000 press releases from over 100 public entities.</p>
+<p>We wrote a Python program to scrape the full text from the government portal.</p>
+<p>We downloaded the Chinese versions first, and then we saw whether there were any Portuguese and English versions available.</p>
+<p>For Facebook, we used a paid scraping tool to collect over 100,000 posts from around 30 accounts.</p>
+</article>
+<article class="reading-section" id="slide-11" aria-labelledby="slide-11-heading">
+<h3 id="slide-11-heading">Slide 11 — Platform</h3>
+<p class="subtitle">Press releases are substantially more multilingual than Facebook posts</p>
+<p>We found some interesting patterns.</p>
+<p>First, press releases are much more multilingual than Facebook posts.</p>
+<p>As you can see from this chart, around 68% of press releases also have a Portuguese version, and some have an English version too.</p>
+<p>On Facebook, though, over 90% of posts are in Chinese only.</p>
+<p>A small number are in both Chinese and English.</p>
+</article>
+<article class="reading-section" id="slide-12" aria-labelledby="slide-12-heading">
+<h3 id="slide-12-heading">Slide 12 — Time</h3>
+<p class="subtitle">The 2020 decline and later recovery in multilingual press releases</p>
+<p>Now, let’s see how things changed over time.</p>
+<p>In 2018, 69% of press releases were bilingual or trilingual.</p>
+<p>By 2025, that figure had risen to around 77%.</p>
+<p>In 2020, however, the figure dropped quite sharply.</p>
+<p>Perhaps public entities couldn’t produce multilingual press releases quickly enough to meet the growing demand for communication during the pandemic.</p>
+</article>
+<article class="reading-section" id="slide-13" aria-labelledby="slide-13-heading">
+<h3 id="slide-13-heading">Slide 13 — Time</h3>
+<p class="subtitle">Increased language visibility through separate Facebook accounts</p>
+<p>On Facebook, Chinese was by far the most widely used language, especially in 2020.</p>
+<p>Many of the remaining posts are in both Chinese and English.</p>
+<p>So, while Portuguese is more widely used than English in press releases, on Facebook it’s the other way round.</p>
+<p>In 2025, suddenly we had around a quarter of posts including content in Portuguese or English.</p>
+<p>This reflects the Government Information Bureau’s decision to set up separate Facebook pages for Portuguese and English.</p>
+<p>It’ll be interesting to see whether this trend continues.</p>
+</article>
+<article class="reading-section" id="slide-14" aria-labelledby="slide-14-heading">
+<h3 id="slide-14-heading">Slide 14 — Institutions</h3>
+<p class="subtitle">Concentration of Portuguese in formal institutional communication</p>
+<p>We also found that language use varies across public entities in different areas.</p>
+<p>Almost all press releases from judicial bodies and the Legislative Assembly are in both Chinese and Portuguese.</p>
+<p>But the figures vary across government policy areas.</p>
+<p>In economy and finance, around 87% of press releases have a Portuguese version, compared with just 38% in security.</p>
+<p>On Facebook, most public entities don’t post in Portuguese.</p>
+<p>Nearly 80% of posts containing Portuguese come from just three entities.</p>
+</article>
+<article class="reading-section" id="slide-15" aria-labelledby="slide-15-heading">
+<h3 id="slide-15-heading">Slide 15 — Institutions</h3>
+<p class="subtitle">Concentration of English Facebook posts in a few agencies</p>
+<p>Now, let’s look at English.</p>
+<p>Public entities generally publish far fewer press releases in English.</p>
+<p>The figure is around 40% for economy and finance, and less than 10% for security.</p>
+<p>On Facebook, much of the English content also comes from just a few entities.</p>
+</article>
+<article class="reading-section" id="slide-16" aria-labelledby="slide-16-heading">
+<h3 id="slide-16-heading">Slide 16 — Topic</h3>
+<p class="subtitle">Communication topics are associated with language choice</p>
+<p>Finally, we found that press releases containing words like ‘public finance’, ‘Chief Executive’, ‘gaming’ or ‘policy address’ are much more likely to have a Portuguese version.</p>
+<p>For English, the keywords are mostly related to visitors, sporting events, the Grand Prix and arts festivals.</p>
+</article>
+<article class="reading-section" id="slide-18" aria-labelledby="slide-18-heading">
+<h3 id="slide-18-heading">Slide 18 — Selective multilingualism: Beyond official language status</h3>
+<p>So, what do these findings tell us?</p>
+<p>Previous research suggests that governments tend to use one main language and other languages more selectively.</p>
+<p>Macao is an interesting example of this.</p>
+<p>Although Portuguese is also an official language, it’s not widely used in some contexts.</p>
+<p>English, on the other hand, is not an official language, but it’s sometimes more widely used than Portuguese.</p>
+<p>So official language status alone doesn’t fully explain how governments use languages in practice.</p>
+</article>
+<article class="reading-section" id="slide-19" aria-labelledby="slide-19-heading">
+<h3 id="slide-19-heading">Slide 19 — Language availability as a cross-platform communication issue</h3>
+<p>The second point is that we shouldn’t look at just one communication channel.</p>
+<p>If we look only at press releases, we might think that public communication in Macao is quite multilingual and that Portuguese is widely used.</p>
+<p>But if we look only at Facebook, we might think that Chinese is by far the most widely used language.</p>
+<p>These are two very different pictures, but they are equally valid as part of Macao’s reality.</p>
+</article>
+<article class="reading-section" id="slide-20" aria-labelledby="slide-20-heading">
+<h3 id="slide-20-heading">Slide 20 — Domains and audience orientations</h3>
+<p>Another interesting finding is that language availability varies considerably across institutional domains in Macao.</p>
+<p>This is consistent with findings from previous studies.</p>
+<p>Chinese dominates public communication across both press releases and Facebook posts.</p>
+<p>Portuguese is particularly prominent in judicial, legislative and administrative contexts, while English is more prominent in tourism, sports and higher education.</p>
+<p>These patterns suggest that the three languages may serve different communicative purposes and cater to different audiences.</p>
+<p>Our findings therefore highlight the importance of examining not only how much information is available in each language, but also how that information is distributed across institutional domains.</p>
+</article>
+<article class="reading-section" id="slide-21" aria-labelledby="slide-21-heading">
+<h3 id="slide-21-heading">Slide 21 — Changing extent and organisation of multilingual provision</h3>
+<p>Our longitudinal data allow us to examine not only the decline in multilingual press releases in 2020 but also the subsequent recovery.</p>
+<p>We also found that the increase in multilingual provision on Facebook in 2025 was largely associated with the use of separate language-specific accounts.</p>
+<p>This illustrates two different ways of organising multilingual communication: using multiple languages within the same account or using separate accounts for different languages.</p>
+<p>What changes over time, therefore, is not just how much multilingual information is provided, but also how it is organised.</p>
+<p>This suggests that, when examining multilingual communication on social media, we need to look beyond individual posts and consider how institutions provide information across their accounts as a whole.</p>
+</article>
+<article class="reading-section" id="slide-22" aria-labelledby="slide-22-heading">
+<h3 id="slide-22-heading">Slide 22 — A multilingual hub: International connectivity and access to public information</h3>
+<p>Finally, our findings raise a broader question: what does it mean for Macao to be a multilingual hub?</p>
+<p>Public communication plays an important role in shaping Macao as a multilingual hub.</p>
+<p>As previous research reminds us, multilingual communication is not just about linguistic diversity, but also about access to information.</p>
+<p>We can therefore consider Macao from two perspectives.</p>
+<p>Externally, multilingual public communication can support Macao’s international promotion, strengthen its connections with Portuguese-speaking countries and facilitate its engagement with the wider world.</p>
+<p>Internally, making government information available in different languages can help meet the information needs of different linguistic communities, promote linguistic inclusion and facilitate public participation.</p>
+<p>The uneven distribution of languages across institutions and communication platforms raises questions about how multilingual public communication serves these two dimensions.</p>
+<p>Ultimately, understanding Macao as a multilingual hub requires us to look beyond the coexistence of languages and examine how multilingual information is provided, distributed and organised.</p>
+</article>
+</section>
+  <section class="reading-group" id="qa" aria-labelledby="qa-heading">
+    <h2 class="group-title" id="qa-heading">Q&amp;A</h2>
+<article class="reading-section" id="q-1" aria-labelledby="q-1-heading">
+<h3 id="q-1-heading">1. How large were the datasets?</h3>
+<p>We analysed 62,301 distinct press-release announcements from 2018 to 2025.</p>
+<p>If one announcement had separate Chinese, Portuguese and English pages, we counted it as one announcement with three language versions—not three separate announcements.</p>
+<p>Counting every language version separately gives 120,136 versions.</p>
+<p>For comparisons by entity, we used 60,648 releases from 131 public entities.</p>
+<p>Our Facebook analysis used 110,728 eligible posts from 31 accounts run by 26 entities.</p>
+</article>
+<article class="reading-section" id="q-2" aria-labelledby="q-2-heading">
+<h3 id="q-2-heading">2. Why do we say ‘public entities’ rather than ‘government departments’?</h3>
+<p>‘Government departments’ sounds as though every organisation in our study is an ordinary government office.</p>
+<p>The group is broader than that.</p>
+<p>It includes bureaux, but also the Legislative Assembly, judicial organs, commissions and public utilities.</p>
+<p>We group entities under the Chief Executive, the five policy-secretary areas, or other institutional groups.</p>
+<p>We keep central-government bodies in Macao and Hengqin cooperation-zone bodies in separate groups.</p>
+</article>
+<article class="reading-section" id="q-3" aria-labelledby="q-3-heading">
+<h3 id="q-3-heading">3. How did we collect the data?</h3>
+<p>We wrote our own Python programs to collect press releases from the Macao Government Portal.</p>
+<p>We used its Chinese news listings and checked whether each announcement also had Portuguese or English pages.</p>
+<p>For Facebook, we identified official accounts mainly through the government’s social-media directory, with additional checks against official announcements.</p>
+<p>We collected publicly retrievable posts using Apify’s paid Facebook Posts Scraper.</p>
+</article>
+<article class="reading-section" id="q-4" aria-labelledby="q-4-heading">
+<h3 id="q-4-heading">4. What did we do after collecting the data?</h3>
+<p>For press releases, we measured whether a Chinese, Portuguese or English version was available.</p>
+<p>We linked the different language pages of the same announcement.</p>
+<p>For Facebook, we measured which languages appeared meaningfully in the written post itself.</p>
+<p>These measures are related but not identical.</p>
+<p>If an entity shared something but added meaningful commentary of its own, we kept it.</p>
+<p>We kept the original downloads unchanged.</p>
+<p>Then we used Python tools, developed with help from OpenAI Codex, to remove repeated records and scraper errors, check dates and links, and organise the data for analysis.</p>
+</article>
+<article class="reading-section" id="q-5" aria-labelledby="q-5-heading">
+<h3 id="q-5-heading">5. Why focus on Facebook?</h3>
+<p>Facebook gave us a set of official accounts and historical posts that we could study in a fairly consistent way across eight years.</p>
+<p>It is also used to communicate with both local and international audiences, which makes language choice particularly interesting.</p>
+<p>Our initial review suggested that some other platforms, especially WeChat and Weibo, were more Chinese-focused.</p>
+<p>Collecting comparable older posts from several other platforms would also have been harder.</p>
+<p>So Facebook was a practical choice for this study—not a claim that it represents all government social media.</p>
+</article>
+<article class="reading-section" id="q-6" aria-labelledby="q-6-heading">
+<h3 id="q-6-heading">6. How did we identify the languages?</h3>
+<p>For press releases, we checked whether a version existed in each language, even if the versions were on separate webpages.</p>
+<p>For Facebook, we looked at the post’s own written text.</p>
+<p>A language had to contribute more than a name, abbreviation or isolated hashtag.</p>
+<p>For example, our automated method required at least five Chinese characters and enough Chinese text to form a meaningful share of the post or one section.</p>
+<p>English or Portuguese needed a substantial amount of text, not just a few words.</p>
+<p>To tell English and Portuguese apart, we used a statistical model trained on posts that had already been classified.</p>
+<p>It compared short letter patterns in the text.</p>
+</article>
+<article class="reading-section" id="q-7" aria-labelledby="q-7-heading">
+<h3 id="q-7-heading">7. What happened when departments changed their names or merged?</h3>
+<p>We kept the name that appeared on the original record, but also gave each entity a stable identity for comparison over time.</p>
+<p>For example, releases from the former education bodies were grouped under their merged successor, the Education and Youth Development Bureau.</p>
+</article>
+<article class="reading-section" id="q-8" aria-labelledby="q-8-heading">
+<h3 id="q-8-heading">8. Did the topic affect language availability?</h3>
+<p>Yes, some topics were strongly associated with language choice.</p>
+<p>For example, 90.8% of press releases mentioning 施政報告, or Policy Address, had Portuguese versions.</p>
+<p>English versions were common in releases about 體育盛事, or major sporting events: 63.1%, compared with 25.2% of releases overall.</p>
+<p>On Facebook, English appeared in 58.8% of posts mentioning major sporting events, compared with 5.3% of posts overall.</p>
+<p>Portuguese appeared somewhat more often in posts about governance, but remained uncommon.</p>
+</article>
+<article class="reading-section" id="q-9" aria-labelledby="q-9-heading">
+<h3 id="q-9-heading">9. Why was Portuguese relatively uncommon in Administration and Justice?</h3>
+<p>The area-wide figure of about 40% is heavily shaped by one very active entity: the Municipal Affairs Bureau.</p>
+<p>It published nearly three-quarters of the area’s releases, but only 28.2% of its releases had Portuguese versions.</p>
+<p>If we leave that bureau out, Portuguese availability among the remaining entities rises to 73.7%.</p>
+<p>So the area-wide percentage does not describe every department’s practice.</p>
+</article>
+<article class="reading-section" id="q-10" aria-labelledby="q-10-heading">
+<h3 id="q-10-heading">10. Why were Facebook posts much less multilingual than press releases?</h3>
+<p>The difference is large.</p>
+<p>Portuguese versions were available for 67.6% of press releases, and English versions for 25.2%.</p>
+<p>In Facebook post text, Portuguese appeared meaningfully in 2.6% of posts and English in 5.3%.</p>
+<p>One possible explanation is that formal press-release publishing has established processes for preparing language versions, while Facebook posts may be shorter, produced more quickly and aimed at a more specific audience.</p>
+</article>
+<article class="reading-section" id="q-11" aria-labelledby="q-11-heading">
+<h3 id="q-11-heading">11. Why exclude the three public universities?</h3>
+<p>Their main purposes and audiences differ from those of typical public departments.</p>
+<p>We therefore kept their data, but analysed them separately.</p>
+<p>English appeared in 85.4% of the universities’ eligible Facebook posts.</p>
+<p>For example, at the University of Macau, about 94.7% of eligible posts contained both Chinese and English.</p>
+</article>
+<article class="reading-section" id="q-12" aria-labelledby="q-12-heading">
+<h3 id="q-12-heading">12. Could AI translation explain changes after 2022?</h3>
+<p>It is possible, but our data cannot show that.</p>
+<p>Generative AI became widely available after 2022, but changes in our data could also reflect staffing, publication policy, topics or new language-specific accounts.</p>
+</article>
+<article class="reading-section" id="q-13" aria-labelledby="q-13-heading">
+<h3 id="q-13-heading">13. Why study digital communication rather than signs or printed materials?</h3>
+<p>We are interested in signs, posters, noticeboards and printed information too.</p>
+<p>For this project, digital records gave us dates, identifiable publishers and a body of material that we could collect consistently over eight years.</p>
+<p>A later study of physical public communication could show whether the same language patterns appear offline.</p>
+</article>
+<article class="reading-section" id="q-14" aria-labelledby="q-14-heading">
+<h3 id="q-14-heading">14. Could civil servants’ language skills matter?</h3>
+<p>They could affect how easily an entity produces material in different languages.</p>
+<p>An official 2022 report recorded writing ability in Chinese for 97.9% of the public-administration personnel it covered, English for 63.5%, and Portuguese for 29.1%.</p>
+<p>That makes staffing a reasonable question to investigate.</p>
+</article>
+<article class="reading-section" id="q-15" aria-labelledby="q-15-heading">
+<h3 id="q-15-heading">15. Could residents’ language use or education matter?</h3>
+<p>They provide useful context.</p>
+<p>About 81% of the population used Cantonese as their usual language in the 2021 Census.</p>
+<p>The proportions of people able to speak English and Portuguese were 22.7% and 2.3% respectively.</p>
+<p>Schools and universities also differ in the languages they use.</p>
+<p>This may help us understand why an entity might see English as useful for reaching some audiences, while Portuguese retains a formal official role.</p>
+</article>
+<article class="reading-section" id="q-16" aria-labelledby="q-16-heading">
+<h3 id="q-16-heading">16. Do other social-media platforms show the same pattern?</h3>
+<p>We cannot say yet, because we did not collect equally complete eight-year datasets from the other platforms.</p>
+<p>Our preliminary review does show some interesting examples, including separate Chinese, Portuguese and English government Telegram channels and different accounts aimed at different markets.</p>
+<p>Those observations help us form questions for future research.</p>
+</article>
+<article class="reading-section" id="q-17" aria-labelledby="q-17-heading">
+<h3 id="q-17-heading">17. What is the most important contribution of this study, and what might it mean for Macao’s future communication?</h3>
+<p>One important finding is that Macao’s public bodies do not all communicate in the same languages.</p>
+<p>The amount of Portuguese and English content varies greatly between them.</p>
+<p>Some may focus more on the language needs of local residents; others may place more emphasis on reaching international audiences as Macao develops its international role.</p>
+<p>Macao has a clear formal language system.</p>
+<p>But for digital public communication, there does not seem to be one sufficiently clear and consistent set of criteria for deciding which languages to provide in different situations.</p>
+<p>This leaves public bodies room to make their own choices.</p>
+<p>That flexibility can be useful, but it can also make multilingual communication less consistent over time.</p>
+<p>Another important issue is whether multilingual communication can keep up when demand suddenly increases.</p>
+<p>Being able to provide it in ordinary times is not the same as being able to expand it quickly.</p>
+<p>The 2020 pandemic reminded us that an emergency may require large amounts of important information to reach different language groups in a short time.</p>
+<p>This depends not only on everyday output, but also on staff, translation resources and coordination between departments.</p>
+<p>As Macao develops international education, cultural tourism, air transport and technology, the need for multilingual communication may keep growing.</p>
+<p>We will need to watch whether current arrangements can be sustained and expanded, and how public bodies adapt their language practices.</p>
+<p>The main academic point is this: a language’s place in law and policy is not the same as how often it is used in real public communication.</p>
+<p>Our study shows differences in Macao’s digital communication and brings together three questions: what language policy says, how much choice departments have, and what support is needed to keep multilingual communication working.</p>
+</article>
+</section>
+</main>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const bar = document.querySelector('.toolbar');
+  const smaller = document.getElementById('smaller');
+  const larger = document.getElementById('larger');
+  const value = document.getElementById('size-value');
+  const key = 'cms-presentation-reading-size-v1';
+  const min = 16, max = 40, step = 2;
+  let size = 24;
+  try {
+    const saved = localStorage.getItem(key);
+    const n = saved === null ? NaN : Number(saved);
+    if (Number.isFinite(n) && n >= min && n <= max) size = n;
+  } catch (_) {}
+  function applySize(save = false) {
+    root.style.setProperty('--reading-size', size + 'px');
+    value.textContent = size + 'px';
+    smaller.disabled = size <= min;
+    larger.disabled = size >= max;
+    if (save) {
+      try { localStorage.setItem(key, String(size)); } catch (_) {}
+    }
+  }
+  function changeSize(delta) {
+    // Keep the sentence nearest the top of the viewport in place.
+    const top = bar.getBoundingClientRect().bottom;
+    const paragraphs = document.querySelectorAll('.reading-section p, .reading-section h3');
+    let anchor = null, offset = 0;
+    for (const el of paragraphs) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > top && r.top < innerHeight) { anchor = el; offset = r.top; break; }
+    }
+    size = Math.min(max, Math.max(min, size + delta));
+    applySize(true);
+    if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - offset);
+  }
+  smaller.addEventListener('click', () => changeSize(-step));
+  larger.addEventListener('click', () => changeSize(step));
+  function measureBar() { root.style.setProperty('--bar-height', bar.offsetHeight + 'px'); }
+  applySize();
+  measureBar();
+  if ('ResizeObserver' in window) new ResizeObserver(measureBar).observe(bar);
+  else window.addEventListener('resize', measureBar);
+})();
+
+</script>
+</body>
+</html>
