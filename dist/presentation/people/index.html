@@ -10,46 +10,43 @@
 <style>
 :root{color-scheme:dark;--bg:#000;--fg:#fff;--muted:#bcbcbc;--line:#333;--soft:#161616;background:var(--bg);color:var(--fg);font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#111;--muted:#606060;--line:#ddd;--soft:#f3f3f3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:16px;line-height:1.5}a{color:inherit;text-underline-offset:3px}header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 14px 0}nav{max-width:740px;margin:auto;display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px}nav a{text-decoration:none;font-size:14px}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}main{max-width:740px;margin:auto;padding:16px 16px 26px}h1{font-size:24px;line-height:1.2;margin:0 0 5px}h2{font-size:21px;line-height:1.22;margin:3px 0 5px}p{margin:8px 0}small,.muted,.source{color:var(--muted)}.kicker{font-size:13px;letter-spacing:.06em;color:var(--muted)}.jump{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:10px 0 4px}.person{padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:65px}.identity{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}.portrait{width:86px;height:106px;flex:0 0 86px;position:relative;border-radius:7px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);text-decoration:none}.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.identity>div{min-width:0}.meta{font-size:15px;line-height:1.5;margin:0} .paper{margin:8px 0} .paper b{font-size:13px;color:var(--muted);margin-right:7px}.paper em{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:5px} .question{margin:8px 0;padding-left:10px;border-left:2px solid var(--line);font-size:16px;line-height:1.45}.question b{display:block;font-size:13px;color:var(--muted);margin-bottom:2px;font-weight:600}.question p{margin:0} .source{font-size:12px;margin-top:6px}footer{border-top:1px solid var(--line);padding-top:15px;font-size:13px;color:var(--muted)}@media(min-width:650px){main{padding:28px 28px 56px}.portrait{width:105px;height:126px;flex-basis:105px}}@media print{header{display:none}:root{color-scheme:light;--bg:white;--fg:#111;--muted:#555;--line:#ccc;--soft:#eee}.person{break-inside:avoid}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:16px;line-height:1.5}a{color:inherit;text-underline-offset:3px}header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 14px 0}nav{max-width:740px;margin:auto;display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px}nav a{text-decoration:none;font-size:14px}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}main{max-width:740px;margin:auto;padding:16px 16px 26px}h1{font-size:24px;line-height:1.2;margin:0 0 5px}h2{font-size:21px;line-height:1.22;margin:3px 0 5px}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}p{margin:8px 0}small,.muted,.source{color:var(--muted)}.kicker{font-size:13px;letter-spacing:.06em;color:var(--muted)}.jump{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:10px 0 4px}.person{padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:65px}.identity{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}.portrait{width:86px;height:106px;flex:0 0 86px;position:relative;border-radius:7px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);text-decoration:none}.portrait[hidden]{display:none}.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.identity>div{min-width:0}.meta{font-size:15px;line-height:1.5;margin:0} .paper{margin:8px 0} .paper b{font-size:13px;color:var(--muted);margin-right:7px}.paper em{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:5px} .question{margin:8px 0;padding-left:10px;border-left:2px solid var(--line);font-size:16px;line-height:1.45}.question b{display:block;font-size:13px;color:var(--muted);margin-bottom:2px;font-weight:600}.question p{margin:0} .source{font-size:12px;margin-top:6px}footer{border-top:1px solid var(--line);padding-top:15px;font-size:13px;color:var(--muted)}@media(min-width:650px){main{padding:28px 28px 56px}.portrait{width:105px;height:126px;flex-basis:105px}}@media print{header{display:none}:root{color-scheme:light;--bg:white;--fg:#111;--muted:#555;--line:#ccc;--soft:#eee}.person{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><nav><a href="../">‹ 報告講稿</a><a href="#top">Session B</a><button id="theme" type="button" aria-label="切換黑白配色">黑／白</button></nav></header>
+<header><nav><a href="../">‹ 報告講稿</a><a href="#top">人物速覽</a><button id="theme" type="button" aria-label="切換黑白配色">黑／白</button></nav></header>
 <main id="top">
-<div class="kicker">MACAU STUDIES · 3 DEC 2026</div>
-<h1>Session B 人物速覽</h1>
-<p class="muted" style="font-size:14px">我們排第3位</p>
 <div class="jump"><a href="#pedro">01 Caeiro</a><a href="#antonio">02 Maneira</a><a href="#sitou">04 Si Tou</a><a href="#filipa">主持 Almeida</a></div>
 
 <section class="person" id="pedro">
-<div class="identity"><a class="portrait" href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener"><span>照片</span><img src="https://fhss.cityu.edu.mo/en/uploads_thumb/list/4725a0a54e5f50dbca59184d60b8c8a8_1000X1000.png" alt="Pedro Caeiro 城大官方履歷照片" onerror="this.remove()"></a><div><div class="kicker">01 · 網上報告</div><h2>Pedro Caeiro</h2><p class="meta">澳門城市大學助理教授<br>葡語教學、多語現象<br>年齡不詳</p></div></div>
+<div class="identity"><a class="portrait" hidden href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener"><img src="https://fhss.cityu.edu.mo/en/uploads_thumb/list/4725a0a54e5f50dbca59184d60b8c8a8_1000X1000.png" alt="Pedro Caeiro 城大官方履歷照片" onerror="this.parentElement.remove()" onload="this.parentElement.hidden=false"></a><div><h2><a href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener">1. Pedro Caeiro</a></h2><p class="meta">澳門城市大學助理教授<br>葡語教學、多語現象</p></div></div>
 <div class="paper"><b>報告</b>以澳門文化及日常生活作葡語教材。曾為澳門公務人員教授葡語。</div>
 <div class="question"><b>可能被問</b><p lang="en">Does the visibility of Portuguese in press releases reflect actual demand?</p></div>
 <div class="question"><b>可提問</b><p lang="en">Can government press releases serve as authentic materials for teaching Portuguese?</p></div>
-<p class="source"><a href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener">履歷</a></p>
+
 </section>
 
 <section class="person" id="antonio">
-<div class="identity"><a class="portrait" href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener"><span>照片</span><img src="https://thumbnails.usj.mo/E6RCqUKW5Lj3r3ODDO_ypZ6sfRM%3D/250x250/smart/https%3A/static.usj.edu.mo/avatar/antonio.maneira/public/original.jpeg" alt="António Maneira 官方照片" onerror="this.remove()"></a><div><div class="kicker">02 · 網上報告</div><h2>António Maneira</h2><p class="meta">聖若瑟大學博士學院助理教授<br>傳播、數碼媒體、教育科技<br>46–47歲</p></div></div>
+<div class="identity"><a class="portrait" hidden href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener"><img src="https://thumbnails.usj.mo/E6RCqUKW5Lj3r3ODDO_ypZ6sfRM%3D/250x250/smart/https%3A/static.usj.edu.mo/avatar/antonio.maneira/public/original.jpeg" alt="António Maneira 官方照片" onerror="this.parentElement.remove()" onload="this.parentElement.hidden=false"></a><div><h2><a href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener">2. António Maneira</a></h2><p class="meta">聖若瑟大學博士學院助理教授<br>傳播、數碼媒體、教育科技<br>46–47歲</p></div></div>
 <div class="paper"><b>報告</b>透過綜合研究研討課促進跨學科及跨地域研究。</div>
 <div class="question"><b>可能被問</b><p lang="en">How did you identify languages and validate your results?</p></div>
 <div class="question"><b>可提問</b><p lang="en">What is the biggest challenge in interdisciplinary research?</p></div>
-<p class="source"><a href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener">履歷</a></p>
+
 </section>
 
 <section class="person" id="sitou">
-<div class="identity"><a class="portrait" href="https://sigarra.up.pt/fdup/en/pub_geral.show_file?pi_doc_id=423414" target="_blank" rel="noopener">無照片</a><div><div class="kicker">04</div><h2>Si Tou Ka Ieng</h2><p class="meta">波爾圖大學文學院<br>應用語言學、葡語習得<br>博士生（2025年）<br>年齡不詳</p></div></div>
+<div class="identity"><div><h2><a href="https://sigarra.up.pt/fdup/en/pub_geral.show_file?pi_doc_id=423414" target="_blank" rel="noopener">4. Si Tou Ka Ieng</a></h2><p class="meta">波爾圖大學文學院<br>應用語言學、葡語習得<br>博士生（2025年）</p></div></div>
 <div class="paper"><b>報告</b>華語學習者的葡語虛擬式偏誤及互動教學。</div>
 <div class="question"><b>可能被問</b><p lang="en">What do your findings suggest about exposure to Portuguese outside the classroom?</p></div>
 <div class="question"><b>可提問</b><p lang="en">Which Portuguese-language media are most useful for Chinese-speaking learners?</p></div>
-<p class="source"><a href="https://sigarra.up.pt/fdup/en/pub_geral.show_file?pi_doc_id=423414" target="_blank" rel="noopener">碩士論文</a></p>
+
 </section>
 
 <section class="person" id="filipa">
-<div class="identity"><a class="portrait" href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener"><span>官方照片</span><img src="https://www.cccm.gov.pt/wp-content/uploads/2024/09/foto_FilipaMarte-234x300.png" alt="Filipa Almeida 官方照片" onerror="this.remove()"></a><div><div class="kicker">場次主持</div><h2>Filipa Almeida</h2><p class="meta">新里斯本大學博士研究生、藝術家<br>藝術研究、日本文化與西方視覺藝術<br>45–46歲</p></div></div>
-<p>研究日本茶道與西方視覺藝術的關係。</p>
+<div class="identity"><a class="portrait" hidden href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener"><img src="https://www.cccm.gov.pt/wp-content/uploads/2024/09/foto_FilipaMarte-234x300.png" alt="Filipa Almeida 官方照片" onerror="this.parentElement.remove()" onload="this.parentElement.hidden=false"></a><div><h2><a href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener">主持：Filipa Almeida</a></h2><p class="meta">新里斯本大學博士研究生、藝術家<br>日本茶道與西方視覺藝術<br>45–46歲</p></div></div>
+
 <div class="question"><b>可能被問</b><p lang="en">What do your findings tell us about Macao as a bridge between Chinese- and Portuguese-speaking communities?</p></div>
-<p class="source"><a href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener">履歷</a></p>
+
 </section>
 </main>
 <script>document.getElementById("theme").addEventListener("click",()=>{const light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";document.querySelector('meta[name="theme-color"]').content=light?"#fff":"#000";try{localStorage.setItem("cms-presentation-theme-v1",light?"light":"dark")}catch(e){}})</script>
