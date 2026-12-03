@@ -110,13 +110,19 @@ p { margin: 7px 0; }
 .meta { font-size: calc(var(--reading-size) * .94); line-height: 1.45; margin: 0; }
 .meta a { color: var(--muted); text-underline-offset: 2px; }
 .paper { margin: 8px 0; }
-.paper b, .question b { font-size: calc(var(--reading-size) * .84); color: var(--muted); font-weight: 600; }
+.paper b, .question h3 { font-size: calc(var(--reading-size) * .84); color: var(--muted); font-weight: 600; }
 .paper b { margin-right: 7px; }
-.question { margin: 9px 0; padding-left: 10px; border-left: 2px solid var(--rule); font-size: var(--reading-size); line-height: 1.45; }
-.question b { display: block; margin-bottom: 2px; }
-.question p, .question ol { margin: 0; }
-.question ol { padding-left: 1.3em; }
-.question li + li { margin-top: 5px; }
+.question { margin: 12px 0 0; font-size: var(--reading-size); line-height: 1.45; }
+.question h3 { margin: 0 0 3px; }
+.answer-panel { border-bottom: 1px solid var(--index-rule); }
+.answer-panel summary { display: list-item; cursor: pointer; min-height: 44px; padding: 10px 3px; font-weight: 600; }
+.answer-panel summary::marker { color: var(--muted); }
+.answer-panel summary:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.answer-panel summary:active { background: var(--pressed); }
+.answer-panel ul { margin: 0; padding: 0 8px 12px 1.5em; }
+.answer-panel li + li { margin-top: 6px; }
+.outgoing p { margin: 4px 0 0; }
+@media print { .answer-panel { break-inside: avoid; } }
 @media (min-width: 720px) { main { padding-left: 36px; padding-right: 36px; } .portrait { width: 105px; height: 126px; flex-basis: 105px; } }
 @media (max-width: 350px) { .quick-links a { padding: 0 5px; font-size: 13px; } }
 @media print { :root, :root[data-theme="light"] { color-scheme: light; --bg: #fff; --fg: #000; --muted: #333; --rule: #ccc; } .toolbar { display: none; } .person { break-inside: avoid-page; } }
@@ -158,31 +164,88 @@ p { margin: 7px 0; }
 <section class="person" id="pedro">
 <div class="identity"><a class="portrait" hidden href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener"><img src="https://fhss.cityu.edu.mo/en/uploads_thumb/list/4725a0a54e5f50dbca59184d60b8c8a8_1000X1000.png" alt="Pedro Caeiro" onerror="this.parentElement.remove()" onload="this.parentElement.hidden=false"></a><div><h2><a href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener">1. Pedro Caeiro</a></h2><p class="meta">Assistant Professor, City University of Macau<br>Portuguese language teaching, multilingualism<br>Previously taught Portuguese to Macao civil servants<br><a href="https://fhss.cityu.edu.mo/en/portuguese-language/502" target="_blank" rel="noopener">Profile</a></p></div></div>
 <div class="paper"><b>Paper</b>Using Macao’s culture and everyday life as teaching materials for Portuguese.</div>
-<div class="question"><b>He may ask us</b><ol lang="en"><li>Why is Portuguese so much more visible in press releases than on Facebook, despite being an official language?</li><li>Could differences in civil servants’ Portuguese proficiency explain the variation across public bodies?</li></ol></div>
-<div class="question"><b>We can ask him</b><p lang="en">Based on your experience teaching civil servants, how useful are Portuguese-language press releases as classroom materials?</p></div>
+<div class="question">
+<h3>Questions for us</h3>
+<details class="answer-panel">
+<summary>Why is Portuguese much more visible in press releases than on Facebook?</summary>
+<ul><li>Preparing Portuguese versions of press releases is probably a longer-established routine.</li>
+<li>Facebook communication has grown quickly. Producing more posts also means more material to translate.</li>
+<li>Multilingual provision can struggle to keep up. In 2020, press-release output rose sharply, while the share available in several languages fell to 54.8%.</li>
+<li>Overall, 67.6% of press releases had Portuguese versions, compared with Portuguese text in 2.6% of Facebook posts.</li></ul>
+</details>
+<details class="answer-panel">
+<summary>Could civil servants’ Portuguese skills explain differences between public bodies?</summary>
+<ul><li>Staff need the skills to write, translate and check the content.</li>
+<li>A 2022 official report recorded Portuguese writing ability among 29.1% of staff, compared with 63.5% for English.</li>
+<li>Differences in staff skills and translation support may help explain how much each public body can produce.</li></ul>
+</details>
+</div>
+<div class="question outgoing"><h3>Our question</h3><p>How can teaching encourage learners to use Portuguese when messaging friends or using social media?</p></div>
 
 </section>
 
 <section class="person" id="antonio">
 <div class="identity"><a class="portrait" hidden href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener"><img src="https://thumbnails.usj.mo/E6RCqUKW5Lj3r3ODDO_ypZ6sfRM%3D/250x250/smart/https%3A/static.usj.edu.mo/avatar/antonio.maneira/public/original.jpeg" alt="António Maneira" onerror="this.parentElement.remove()" onload="this.parentElement.hidden=false"></a><div><h2><a href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener">2. António Maneira</a></h2><p class="meta">Assistant Professor, Doctoral School, University of Saint Joseph<br>Communication, digital media, educational technology<br><a href="https://www.usj.edu.mo/en/faculty-directory/antonio-maneira/" target="_blank" rel="noopener">Profile</a></p></div></div>
 <div class="paper"><b>Paper</b>Using integrative research seminars to foster interdisciplinary and cross-border research.</div>
-<div class="question"><b>He may ask us</b><ol lang="en"><li>How do you compare language availability when press releases have separate language versions but Facebook posts contain the languages within the text?</li><li>How did you distinguish English from Portuguese in multilingual Facebook posts?</li></ol></div>
-<div class="question"><b>We can ask him</b><p lang="en">How do your research seminars help researchers combine computational analysis with qualitative research?</p></div>
+<div class="question">
+<h3>Questions for us</h3>
+<details class="answer-panel">
+<summary>How did you measure language availability across the two platforms?</summary>
+<ul><li>For press releases, we counted each announcement once and checked whether Chinese, Portuguese and English versions were available.</li>
+<li>For Facebook, we checked which languages appeared in the post’s written text.</li>
+<li>One announcement or post could count towards two or three languages.</li></ul>
+</details>
+<details class="answer-panel">
+<summary>How did you distinguish English from Portuguese in multilingual posts?</summary>
+<ul><li>For posts needing automatic classification, we divided the text into smaller sections.</li>
+<li>We trained a computer model using earlier posts already labelled as English or Portuguese. It learned which short letter patterns were common in each language.</li>
+<li>It checked the sections separately, so one post could count as both English and Portuguese.</li></ul>
+</details>
+</div>
+<div class="question outgoing"><h3>Our question</h3><p>How could digital tools help bring seminar conclusions together and turn them into follow-up projects?</p></div>
 
 </section>
 
 <section class="person" id="sitou">
 <div class="identity"><a class="portrait" href="https://news.tvb.com/sc/965220-%E7%99%BB%E5%85%A5%E5%A4%A7%E7%81%A3%E5%8D%80%E6%BE%B3%E9%96%80%E4%B8%AD%E8%91%A1%E9%9B%99%E8%AA%9E%E4%BA%BA%E6%89%8D" target="_blank" rel="noopener"><img src="data:image/jpeg;base64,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" alt="TVB interview, 2019"></a><div><h2><a href="https://sigarra.up.pt/fdup/en/pub_geral.show_file?pi_doc_id=423414" target="_blank" rel="noopener">4. Si Tou Ka Ieng <span lang="zh-Hant">(司徒嘉盈)</span></a></h2><p class="meta">PhD student, Faculty of Arts and Humanities, University of Porto (2025)<br>Undergraduate studies in Chinese–Portuguese translation at Macao Polytechnic Institute; master’s, University of Porto (2023)<br>Applied linguistics, Portuguese language acquisition<br><a href="https://sigarra.up.pt/fdup/en/pub_geral.show_file?pi_doc_id=423414" target="_blank" rel="noopener">Master’s thesis</a> · <a href="https://news.tvb.com/sc/965220-%E7%99%BB%E5%85%A5%E5%A4%A7%E7%81%A3%E5%8D%80%E6%BE%B3%E9%96%80%E4%B8%AD%E8%91%A1%E9%9B%99%E8%AA%9E%E4%BA%BA%E6%89%8D" target="_blank" rel="noopener">TVB interview</a></p></div></div>
 <div class="paper"><b>Paper</b>Chinese-speaking learners’ difficulties with the Portuguese subjunctive and interactive teaching approaches.</div>
-<div class="question"><b>She may ask us</b><ol lang="en"><li>Does the limited use of Portuguese on government Facebook pages reduce opportunities for learners to encounter the language outside the classroom?</li><li>Do Portuguese-language press releases cover everyday topics, or mainly formal and administrative ones?</li></ol></div>
-<div class="question"><b>We can ask her</b><p lang="en">Which kinds of public-sector texts could help Chinese-speaking learners practise the Portuguese subjunctive?</p></div>
+<div class="question">
+<h3>Questions for us</h3>
+<details class="answer-panel">
+<summary>How much Portuguese could learners find on official Facebook pages?</summary>
+<ul><li>Across the accounts studied, 2.6% of posts contained Portuguese.</li>
+<li>Particular pages offered much more. In 2025, 98.4% of posts on the Government Information Bureau’s Portuguese page contained Portuguese.</li>
+<li>So the amount of Portuguese available depends greatly on which pages learners follow.</li></ul>
+</details>
+<details class="answer-panel">
+<summary>Do Portuguese press releases cover everyday subjects as well as formal affairs?</summary>
+<ul><li>Yes—Portuguese appears in both government policy and public-service information.</li>
+<li>Portuguese versions were available for 90.8% of releases mentioning 施政報告 (Policy Address).</li>
+<li>The figure was also high for releases mentioning 醫療 (medical care): 89.9%.</li></ul>
+</details>
+</div>
+<div class="question outgoing"><h3>Our question</h3><p>How do you balance correcting mistakes with helping learners feel confident enough to keep speaking?</p></div>
 
 </section>
 
 <section class="person" id="filipa">
 <div class="identity"><a class="portrait" hidden href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener"><img src="https://www.cccm.gov.pt/wp-content/uploads/2024/09/foto_FilipaMarte-234x300.png" alt="Filipa Almeida" onerror="this.parentElement.remove()" onload="this.parentElement.hidden=false"></a><div><h2><a href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener">Chair: Filipa Almeida</a></h2><p class="meta">PhD student and artist, NOVA University Lisbon<br>Japanese tea ceremony and Western visual art<br><a href="https://www.cccm.gov.pt/investigadores/filipa-almeida/" target="_blank" rel="noopener">Profile</a></p></div></div>
 
-<div class="question"><b>She may ask us</b><ol lang="en"><li>What does the uneven availability of languages across platforms tell us about Macao’s role as a multilingual hub?</li><li>Does the introduction of separate Portuguese and English Facebook pages in 2025 improve access to public information or separate audiences by language?</li></ol></div>
+<div class="question">
+<h3>Questions for us</h3>
+<details class="answer-panel">
+<summary>What do these findings tell us about Macao as a multilingual hub?</summary>
+<ul><li>The three languages have different patterns of use.</li>
+<li>Chinese is the main language across both channels. Portuguese is especially common in formal institutional communication. English is more common in fields such as tourism and sport.</li>
+<li>Understanding Macao as a multilingual hub means looking at what information people can find in each language, and where they can find it.</li></ul>
+</details>
+<details class="answer-panel">
+<summary>What changed when separate language-specific Facebook pages appeared in 2025?</summary>
+<ul><li>The Government Information Bureau provided much more Portuguese and English content through separate pages.</li>
+<li>Its Portuguese page carried 1,678 posts containing Portuguese; its English page carried 1,221 containing English.</li>
+<li>The bureau was providing several languages across its pages, with each page mainly using one language.</li></ul>
+</details>
+</div>
 
 </section>
 </main>
@@ -232,7 +295,7 @@ p { margin: 7px 0; }
   function changeSize(delta) {
     // Keep the sentence nearest the top of the viewport in place.
     const top = bar.getBoundingClientRect().bottom;
-    const paragraphs = document.querySelectorAll('.person h2, .person p, .person li, .person .paper');
+    const paragraphs = document.querySelectorAll('.person h2, .person p, .person summary, .person li, .person .paper');
     let anchor = null, offset = 0;
     for (const el of paragraphs) {
       const r = el.getBoundingClientRect();
